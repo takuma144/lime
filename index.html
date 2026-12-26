@@ -1,0 +1,3576 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-visual">
+    <title>LIME</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic UI", Meiryo, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            height: 100dvh;
+        }
+        #chat-screen {
+            display: none;
+            width: 100%;
+            max-width: 480px;
+            height: 100dvh;
+            /* 空色に淡い雲の模様 */
+            background: #8cabd9 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 360 640' preserveAspectRatio='xMidYMax slice'%3E%3Cdefs%3E%3Cfilter id='b'%3E%3CfeGaussianBlur stdDeviation='2'/%3E%3C/filter%3E%3ClinearGradient id='s' x2='0' y2='1'%3E%3Cstop offset='.4' stop-color='%23fff' stop-opacity='0'/%3E%3Cstop offset='1' stop-color='%23fff' stop-opacity='.07'/%3E%3C/linearGradient%3E%3ClinearGradient id='g0' gradientUnits='userSpaceOnUse' x1='0' y1='258' x2='0' y2='350'%3E%3Cstop stop-color='%23fff' stop-opacity='0.12'/%3E%3Cstop offset='1' stop-color='%23fff' stop-opacity='0'/%3E%3C/linearGradient%3E%3Cmask id='m0' maskUnits='userSpaceOnUse' x='-40' y='0' width='440' height='640'%3E%3Cg fill='%23fff' filter='url(%23b)'%3E%3Ccircle cx='-6' cy='290' r='26'/%3E%3Ccircle cx='16' cy='282' r='16'/%3E%3Ccircle cx='34' cy='276' r='15'/%3E%3Ccircle cx='52' cy='288' r='15'/%3E%3Ccircle cx='70' cy='300' r='13'/%3E%3Ccircle cx='86' cy='312' r='12'/%3E%3Ccircle cx='100' cy='326' r='11'/%3E%3Ccircle cx='114' cy='339' r='9'/%3E%3Ccircle cx='127' cy='348' r='7'/%3E%3Cpath d='M-32 290h52V350H-32z'/%3E%3Cpath d='M0 282h32V350H0z'/%3E%3Cpath d='M19 276h30V350H19z'/%3E%3Cpath d='M37 288h30V350H37z'/%3E%3Cpath d='M57 300h26V350H57z'/%3E%3Cpath d='M74 312h24V350H74z'/%3E%3Cpath d='M89 326h22V350H89z'/%3E%3Cpath d='M105 339h18V350H105z'/%3E%3Cpath d='M120 348h14V350H120z'/%3E%3C/g%3E%3C/mask%3E%3ClinearGradient id='g1' gradientUnits='userSpaceOnUse' x1='0' y1='436' x2='0' y2='610'%3E%3Cstop stop-color='%23fff' stop-opacity='0.13'/%3E%3Cstop offset='1' stop-color='%23fff' stop-opacity='0'/%3E%3C/linearGradient%3E%3Cmask id='m1' maskUnits='userSpaceOnUse' x='-40' y='0' width='440' height='640'%3E%3Cg fill='%23fff' filter='url(%23b)'%3E%3Ccircle cx='366' cy='470' r='34'/%3E%3Ccircle cx='338' cy='482' r='24'/%3E%3Ccircle cx='316' cy='502' r='20'/%3E%3Ccircle cx='290' cy='505' r='17'/%3E%3Ccircle cx='268' cy='520' r='18'/%3E%3Ccircle cx='244' cy='540' r='17'/%3E%3Ccircle cx='222' cy='553' r='14'/%3E%3Ccircle cx='200' cy='566' r='13'/%3E%3Ccircle cx='184' cy='579' r='12'/%3E%3Ccircle cx='168' cy='592' r='11'/%3E%3Ccircle cx='153' cy='603' r='8'/%3E%3Cpath d='M332 470h68V610H332z'/%3E%3Cpath d='M314 482h48V610H314z'/%3E%3Cpath d='M296 502h40V610H296z'/%3E%3Cpath d='M273 505h34V610H273z'/%3E%3Cpath d='M250 520h36V610H250z'/%3E%3Cpath d='M227 540h34V610H227z'/%3E%3Cpath d='M208 553h28V610H208z'/%3E%3Cpath d='M187 566h26V610H187z'/%3E%3Cpath d='M172 579h24V610H172z'/%3E%3Cpath d='M157 592h22V610H157z'/%3E%3Cpath d='M145 603h16V610H145z'/%3E%3C/g%3E%3C/mask%3E%3ClinearGradient id='g2' gradientUnits='userSpaceOnUse' x1='0' y1='562' x2='0' y2='640'%3E%3Cstop stop-color='%23fff' stop-opacity='0.13'/%3E%3Cstop offset='1' stop-color='%23fff' stop-opacity='0'/%3E%3C/linearGradient%3E%3Cmask id='m2' maskUnits='userSpaceOnUse' x='-40' y='0' width='440' height='640'%3E%3Cg fill='%23fff' filter='url(%23b)'%3E%3Ccircle cx='-4' cy='590' r='24'/%3E%3Ccircle cx='20' cy='585' r='17'/%3E%3Ccircle cx='42' cy='578' r='14'/%3E%3Ccircle cx='60' cy='588' r='15'/%3E%3Ccircle cx='82' cy='596' r='13'/%3E%3Ccircle cx='102' cy='608' r='12'/%3E%3Cpath d='M-28 590h48V640H-28z'/%3E%3Cpath d='M3 585h34V640H3z'/%3E%3Cpath d='M28 578h28V640H28z'/%3E%3Cpath d='M45 588h30V640H45z'/%3E%3Cpath d='M69 596h26V640H69z'/%3E%3Cpath d='M90 608h24V640H90z'/%3E%3C/g%3E%3C/mask%3E%3C/defs%3E%3Crect width='360' height='640' fill='url(%23s)'/%3E%3Crect x='-40' width='440' height='640' fill='url(%23g0)' mask='url(%23m0)'/%3E%3Crect x='-40' width='440' height='640' fill='url(%23g1)' mask='url(%23m1)'/%3E%3Crect x='-40' width='440' height='640' fill='url(%23g2)' mask='url(%23m2)'/%3E%3C/svg%3E") center bottom / cover no-repeat;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+            flex-direction: column;
+            overflow: hidden;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            margin: 0 auto;
+        }
+        .chat-header {
+            background: #8cabd9;
+            color: white;
+            padding: 10px 12px 10px 10px;
+            min-height: 52px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: bold;
+            font-size: 16px;
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 480px;
+            box-sizing: border-box;
+            z-index: 15;
+            gap: 12px;
+        }
+        .search-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-shrink: 0;
+        }
+        /* 線画アイコン */
+        .icon {
+            width: 24px;
+            height: 24px;
+            display: block;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 1.6;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+        /* 共通アイコンボタン */
+        .search-btn, .call-btn, .menu-btn, .search-clear, .search-back, .header-back,
+        .footer-action-btn, .footer-emoji, .footer-mic, .footer-send, .profile-close, .image-modal-close {
+            background: none;
+            border: none;
+            cursor: pointer;
+            line-height: 1;
+        }
+        .search-btn:hover, .call-btn:hover, .menu-btn:hover, .search-clear:hover,
+        .footer-action-btn:hover, .footer-mic:hover,
+        .profile-close:hover, .image-modal-close:hover {
+            opacity: 0.8;
+        }
+        .search-btn,
+        .call-btn,
+        .menu-btn {
+            color: #131112;
+            padding: 4px;
+        }
+        .search-input {
+            display: none;
+            width: 140px;
+            height: 28px;
+            padding: 6px 8px;
+            font-size: 16px;
+            border: 1px solid #e0e0e0;
+            border-radius: 4px;
+            color: #131112;
+            background: #f5f5f5;
+            box-sizing: border-box;
+        }
+        /* type="search" の標準の見た目と×ボタンを消す（×は独自のものがある） */
+        .search-input {
+            -webkit-appearance: none;
+            appearance: none;
+        }
+        .search-input::-webkit-search-cancel-button {
+            display: none;
+        }
+        .search-input::placeholder {
+            color: #666;
+        }
+        .search-clear {
+            display: none;
+            color: #666;
+            padding: 4px;
+        }
+        .search-clear .icon {
+            width: 16px;
+            height: 16px;
+        }
+        .search-back {
+            display: none;
+            font-size: 20px;
+            color: #131112;
+            padding: 4px;
+        }
+        .chat-header.search-active .search-back {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            height: 28px;
+        }
+        .chat-header.search-active {
+            background: #fff;
+            color: #131112;
+            gap: 8px;
+            padding: 10px 16px 10px 10px;
+        }
+        .chat-header.search-active .search-back .icon {
+            color: #000;
+            stroke-width: 1.6;
+            stroke-linecap: butt;
+            stroke-linejoin: miter;
+        }
+        /* 検索欄内の虫眼鏡 */
+        .search-icon {
+            display: none;
+            flex-shrink: 0;
+            color: #000;
+            cursor: text;
+        }
+        .search-icon .icon {
+            width: 20px;
+            height: 20px;
+            stroke-width: 2;
+            stroke-linecap: butt;
+        }
+        .chat-header.search-active .search-icon {
+            display: block;
+        }
+        .chat-header.search-active .header-back,
+        .chat-header.search-active .header-name,
+        .chat-header.search-active .switch-anchor,
+        .chat-header.search-active .search-btn,
+        .chat-header.search-active .call-btn {
+            display: none;
+        }
+        .chat-header.search-active .search-wrapper {
+            flex: 1;
+            min-width: 0;
+            gap: 8px;
+            height: 40px;
+            padding: 0 12px 0 13px;
+            box-sizing: border-box;
+            background: #f5f5f5;
+            border-radius: 20px;
+        }
+        .chat-header.search-active .search-input {
+            display: block;
+            flex: 1;
+            width: 100%;
+            min-width: 0;
+            max-width: none;
+            height: 100%;
+            background: transparent;
+            border: none;
+            outline: none;
+            box-shadow: none;
+            border-radius: 0;
+            padding: 0;
+            font-size: 14px;
+            color: #131112;
+            caret-color: #4a72e0;
+        }
+        .chat-header.search-active .search-input::placeholder {
+            color: #b5b5b5;
+        }
+        .header-name {
+            color: #131112;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            line-height: 1.3;
+            cursor: pointer;
+        }
+        .switch-anchor {
+            color: #131112;
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: normal;
+            cursor: pointer;
+            line-height: 1;
+            margin-left: 4px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .switch-anchor .icon {
+            width: 16px;
+            height: 16px;
+        }
+        .jump-btn .icon {
+            width: 20px;
+            height: 20px;
+            stroke-width: 2.1;
+            stroke-linecap: butt;
+            stroke-linejoin: miter;
+        }
+        .switch-anchor:hover {
+            opacity: 0.8;
+        }
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            min-width: 0;
+        }
+        .header-back {
+            background: none;
+            border: none;
+            font-size: 20px;
+            color: #131112;
+            cursor: pointer;
+            padding: 4px;
+            line-height: 1;
+            height: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .header-back:hover {
+            opacity: 0.8;
+        }
+        .chat-container {
+            flex: 1;
+            min-height: 0;
+            padding: 10px 8px;
+            overflow-y: auto;
+            overflow-x: hidden;
+            /* 表示位置はkeepPositionで保つため、ブラウザの自動調整と重ならないようにする */
+            overflow-anchor: none;
+            scrollbar-width: none;
+        }
+        .chat-container::-webkit-scrollbar {
+            display: none;
+        }
+        .jump-btn {
+            position: absolute;
+            right: 8px;
+            width: 37px;
+            height: 37px;
+            padding: 0;
+            border-radius: 6px;
+            background: #fff;
+            color: #444;
+            border: none;
+            font-size: 14px;
+            font-weight: bold;
+            line-height: 1;
+            cursor: pointer;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.2);
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.2s, visibility 0.2s, transform 0.2s;
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            pointer-events: none;
+        }
+        .jump-btn.show {
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+        }
+        .jump-btn-top { top: 60px; }
+        .jump-btn-bottom { bottom: calc(60px + env(safe-area-inset-bottom)); }
+        .jump-btn:hover { background: #fff; opacity: 1; }
+        .chat-footer {
+            background: #fff;
+            color: #131112;
+            padding: 7px 10px calc(7px + env(safe-area-inset-bottom));
+            box-sizing: border-box;
+            display: flex;
+            align-items: center;
+            width: 100%;
+            max-width: 480px;
+            z-index: 20;
+            gap: 6px;
+            flex-shrink: 0;
+        }
+        /* キーボード表示中はホームバー分の余白が不要 */
+        #chat-screen.keyboard-open .chat-footer {
+            padding-bottom: 7px;
+        }
+        #chat-screen.keyboard-open .jump-btn-bottom {
+            bottom: 60px;
+        }
+        .footer-left {
+            display: flex;
+            gap: 4px;
+            align-items: center;
+            margin-right: 4px;
+        }
+        .footer-action-btn {
+            position: relative;
+            color: #131112;
+            padding: 4px;
+        }
+        /* 入力中は左のアイコンをたたみ、右向きの矢印だけにする */
+        .footer-expand,
+        .chat-footer.collapsed .footer-action-btn {
+            display: none;
+        }
+        .chat-footer.collapsed .footer-expand {
+            display: block;
+        }
+        .footer-input-wrapper {
+            flex: 1;
+            min-width: 0;
+            position: relative;
+        }
+        .footer-emoji {
+            position: absolute;
+            right: 5px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #777;
+            padding: 2px;
+        }
+        .footer-input {
+            width: 100%;
+            height: 38px;
+            line-height: 36px;
+            padding: 0 40px 0 14px;
+            display: block;
+            resize: none;
+            overflow: hidden;
+            white-space: nowrap;
+            font-size: 16px;
+            font-family: inherit;
+            border: 1px solid #efefef;
+            border-radius: 19px;
+            box-sizing: border-box;
+            color: #131112;
+            background: #f2f3f5;
+            caret-color: #131112;
+            outline: none;
+        }
+        .footer-input::placeholder {
+            color: #999;
+        }
+        .footer-input:focus::placeholder {
+            color: transparent;
+        }
+        .footer-mic {
+            color: #131112;
+            padding: 4px;
+        }
+        .footer-send {
+            display: none;
+            color: #4270ed;
+            padding: 4px;
+        }
+        .footer-send .icon {
+            fill: currentColor;
+        }
+        /* 入力中はマイクを送信ボタンに切り替える */
+        .chat-footer.has-text .footer-mic {
+            display: none;
+        }
+        .chat-footer.has-text .footer-send {
+            display: block;
+        }
+        /* ブロック中は入力欄の代わりに文字だけを表示し、電話アイコンを隠す */
+        .footer-blocked {
+            display: none;
+            padding: 0 6px;
+            color: #555;
+            font-size: 13px;
+            line-height: 38px;
+        }
+        #chat-screen.blocked .chat-footer > *,
+        #chat-screen.blocked .call-btn {
+            display: none;
+        }
+        #chat-screen.blocked .chat-footer > .footer-blocked {
+            display: block;
+        }
+        .day-section {
+            display: flex;
+            flex-direction: column;
+        }
+        .date-label {
+            position: sticky;
+            top: 8px;
+            z-index: 5;
+            align-self: center;
+            background: rgba(80,105,145,0.55);
+            color: #fff;
+            font-size: 11px;
+            line-height: 1.4;
+            padding: 4px 10px;
+            border-radius: 999px;
+            margin: 12px 0 2px;
+            white-space: nowrap;
+            transition: transform 0.25s ease;
+        }
+        /* スクロール停止後、上部に固定中の日付を画面外へ隠す */
+        .date-label.slide-out {
+            transform: translateY(-48px);
+        }
+        .message-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 5px;
+            margin-top: 4px;
+        }
+        .message-row.group-start {
+            margin-top: 12px;
+        }
+        .message-row.partner {
+            flex-direction: row;
+        }
+        .message-row.mine {
+            flex-direction: row-reverse;
+            padding-right: 6px;
+        }
+        .avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            object-fit: cover;
+            flex-shrink: 0;
+            background: #e5e5e5;
+            margin-right: 5px;
+        }
+        .avatar-spacer {
+            width: 36px;
+            flex-shrink: 0;
+            margin-right: 5px;
+        }
+        .bubble {
+            max-width: 68%;
+            padding: 8.5px 16px;
+            border-radius: 19px;
+            box-sizing: border-box;
+            font-size: 15px;
+            line-height: 1.4;
+            overflow-wrap: anywhere;
+            z-index: 0;
+            position: relative;
+            color: #111111;
+        }
+
+        /* 吹き出しのしっぽ（グループの先頭のみ） */
+        .message-row.group-start .bubble::before {
+            content: "";
+            position: absolute;
+            top: 1px;
+            left: -4px;
+            width: 16px;
+            height: 14px;
+            background: inherit;
+            clip-path: path("M0 0 C2.5 3 6.5 4 11 2.8 L15 8 L5 12 C3.2 8.5 1 5 0 0 Z");
+            z-index: -1;
+        }
+        .message-row.mine.group-start .bubble::before {
+            left: auto;
+            right: -4px;
+            transform: scaleX(-1);
+        }
+
+        .bubble a,
+        .bubble a:visited {
+            color: #0066cc;
+            text-decoration: underline;
+        }
+        .time {
+            font-size: 10px;
+            line-height: 1.3;
+            white-space: nowrap;
+            color: rgba(17,17,17,0.65);
+        }
+        .read {
+            font-size: 10px;
+            line-height: 1.3;
+            white-space: nowrap;
+            color: rgba(17,17,17,0.65);
+        }
+        .time-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            align-self: flex-end;
+            flex-shrink: 0;
+            margin-bottom: 1px;
+        }
+        .message-row.mine .time-wrapper {
+            align-items: flex-end;
+        }
+        .message-row.partner .bubble {
+            background: #ffffff;
+        }
+        .message-row.mine .bubble {
+            background: #8de578;
+        }
+        /* 長押しでブラウザの文字選択やリンクのメニューが出ないようにする */
+        @media (pointer: coarse) {
+            .bubble {
+                -webkit-user-select: none;
+                user-select: none;
+                -webkit-touch-callout: none;
+            }
+        }
+        .bubble.pressed {
+            filter: brightness(0.8);
+        }
+        /* 削除するメッセージの選択 */
+        .select-back,
+        .select-title,
+        .delete-bar {
+            display: none;
+        }
+        #chat-screen.select-mode .chat-header {
+            background: #fff;
+        }
+        #chat-screen.select-mode .header-left > *,
+        #chat-screen.select-mode .search-wrapper,
+        #chat-screen.select-mode .chat-footer,
+        #chat-screen.select-mode .reply-bar,
+        #chat-screen.select-mode .announce {
+            display: none;
+        }
+        #chat-screen.select-mode .header-left > .select-back,
+        #chat-screen.select-mode .header-left > .select-title,
+        #chat-screen.select-mode .delete-bar {
+            display: block;
+        }
+        .select-back {
+            padding: 4px;
+            background: none;
+            border: none;
+            color: #131112;
+            cursor: pointer;
+        }
+        .select-title {
+            color: #131112;
+        }
+        .delete-bar {
+            padding: 7px 8px calc(7px + env(safe-area-inset-bottom));
+            background: #fff;
+            z-index: 20;
+            flex-shrink: 0;
+        }
+        .delete-btn {
+            display: block;
+            width: 100%;
+            height: 38px;
+            border: none;
+            border-radius: 5px;
+            background: #ff334b;
+            color: #fff;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .delete-btn:disabled {
+            background: #e8e8e8;
+            color: #aaa;
+            cursor: default;
+        }
+        #chat-screen.select-mode .message-row {
+            position: relative;
+            padding-left: 36px;
+            cursor: pointer;
+        }
+        #chat-screen.select-mode .message-row::before {
+            content: "";
+            position: absolute;
+            left: 3px;
+            top: 50%;
+            width: 24px;
+            height: 24px;
+            margin-top: -12px;
+            box-sizing: border-box;
+            border: 1px solid #fff;
+            border-radius: 50%;
+            background: rgba(0,0,0,0.12);
+        }
+        #chat-screen.select-mode .message-row.selected::before {
+            border: none;
+            background: #4dc85e url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='1.8'%3E%3Cpath d='M7 12.2l3.5 3.5L17 9'/%3E%3C/svg%3E") center / contain;
+        }
+        .link-menu.delete-confirm {
+            background: rgba(0,0,0,0.7);
+        }
+        .delete-confirm-box {
+            width: 260px;
+            padding: 30px 25px 14px;
+            box-sizing: border-box;
+            border-radius: 16px;
+            background: #fff;
+            text-align: center;
+        }
+        .delete-confirm-box p {
+            margin: 0 0 28px;
+            color: #777;
+            font-size: 13px;
+            line-height: 1.25;
+        }
+        .delete-confirm-box .delete-btn {
+            height: 46px;
+            border-radius: 6px;
+            font-size: 15px;
+        }
+        .delete-cancel {
+            width: 100%;
+            height: 46px;
+            background: none;
+            border: none;
+            color: #131112;
+            font-family: inherit;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        /* リプライ */
+        .reply-bar {
+            display: none;
+            align-items: center;
+            gap: 10px;
+            height: 55px;
+            padding: 0 12px;
+            box-sizing: border-box;
+            border-bottom: 1px solid #ececec;
+            background: #fff;
+            z-index: 20;
+            flex-shrink: 0;
+        }
+        #chat-screen.replying .reply-bar {
+            display: flex;
+        }
+        #chat-screen.replying .jump-btn-bottom {
+            bottom: calc(115px + env(safe-area-inset-bottom));
+        }
+        #chat-screen.replying.keyboard-open .jump-btn-bottom {
+            bottom: 115px;
+        }
+        .reply-bar img {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            object-fit: cover;
+            flex-shrink: 0;
+        }
+        .reply-bar-body {
+            flex: 1;
+            min-width: 0;
+            color: #131112;
+            font-size: 13px;
+            line-height: 17px;
+        }
+        .reply-bar-body div {
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        #reply-name {
+            font-weight: bold;
+        }
+        #reply-text {
+            color: #666;
+        }
+        .reply-bar button {
+            align-self: flex-start;
+            margin-top: 6px;
+            padding: 4px;
+            background: none;
+            border: none;
+            color: #bbb;
+            cursor: pointer;
+        }
+        .reply-bar .icon {
+            width: 20px;
+            height: 20px;
+        }
+        .bubble.has-quote {
+            min-width: 175px;
+        }
+        .quote {
+            display: flex;
+            gap: 8px;
+            margin: -8.5px -16px 8.5px;
+            padding: 10px 16px 12px 12px;
+            border-bottom: 1px solid rgba(0,0,0,0.08);
+            font-size: 12px;
+            line-height: 1.25;
+            cursor: pointer;
+        }
+        .quote img {
+            width: 22px;
+            height: 22px;
+            margin-top: 2px;
+            border-radius: 50%;
+            object-fit: cover;
+            flex-shrink: 0;
+        }
+        .quote-name {
+            font-weight: bold;
+        }
+        .quote-text {
+            display: -webkit-box;
+            -webkit-box-orient: vertical;
+            -webkit-line-clamp: 2;
+            overflow: hidden;
+            margin-top: 2px;
+            color: rgba(0,0,0,0.5);
+        }
+        /* アナウンス */
+        .message-row.system {
+            justify-content: center;
+            margin-top: 12px;
+        }
+        .system-label {
+            padding: 4px 10px;
+            border-radius: 999px;
+            background: rgba(80,105,145,0.55);
+            color: #fff;
+            font-size: 11px;
+            line-height: 1.4;
+            cursor: pointer;
+        }
+        .system-label span {
+            text-decoration: underline;
+        }
+        .announce {
+            display: none;
+            position: absolute;
+            left: 4px;
+            right: 4px;
+            z-index: 14;
+            border-radius: 5px;
+            background: #fff;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+            color: #131112;
+        }
+        .announce.show {
+            display: block;
+        }
+        .chat-header.search-active ~ .announce {
+            display: none;
+        }
+        #chat-screen.announced .jump-btn-top {
+            top: 110px;
+        }
+        .announce button {
+            background: none;
+            border: none;
+            font-family: inherit;
+            cursor: pointer;
+        }
+        .announce {
+            -webkit-user-select: none;
+            user-select: none;
+            -webkit-touch-callout: none;
+        }
+        .announce-list {
+            overflow-y: auto;
+            border-radius: 5px 5px 0 0;
+        }
+        .announce-message {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            width: 100%;
+            height: 46px;
+            padding: 0 44px 0 14px;
+            box-sizing: border-box;
+            color: inherit;
+            text-align: left;
+        }
+        /* 閉じているときは最新の1件だけ表示する */
+        .announce:not(.expanded) .announce-message:not(:first-child) {
+            display: none;
+        }
+        .announce.expanded .announce-message {
+            align-items: flex-start;
+            height: 61px;
+            padding: 12px 14px 0;
+        }
+        .announce.expanded .announce-message:not(:first-child) {
+            border-top: 1px solid #f0f0f0;
+        }
+        .announce-message:active {
+            background: #f4f4f4;
+        }
+        .announce-message .icon,
+        .announce-mini .icon {
+            width: 18px;
+            height: 18px;
+            flex-shrink: 0;
+            color: #4a72e0;
+        }
+        .announce-body {
+            flex: 1;
+            min-width: 0;
+        }
+        .announce-text {
+            display: block;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            font-size: 14px;
+            line-height: 20px;
+        }
+        .announce-by {
+            display: none;
+            color: #777;
+            font-size: 12px;
+            line-height: 17px;
+        }
+        .announce .announce-toggle {
+            flex-shrink: 0;
+            padding: 11px;
+            color: #aaa;
+        }
+        .announce-toggle .icon {
+            width: 20px;
+            height: 20px;
+        }
+        .announce-actions {
+            display: none;
+            align-items: center;
+            height: 48px;
+            padding-left: 8px;
+            border-top: 1px solid #ececec;
+        }
+        .announce-open {
+            position: absolute;
+            top: 2px;
+            right: 0;
+        }
+        .announce-actions .announce-toggle {
+            margin-left: auto;
+        }
+        .announce-actions button:not(.announce-toggle) {
+            padding: 8px;
+            margin-right: 4px;
+            color: #4a72d0;
+            font-size: 14px;
+        }
+        .announce.expanded .announce-open {
+            display: none;
+        }
+        .announce.expanded .announce-by {
+            display: block;
+        }
+        .announce.expanded .announce-actions {
+            display: flex;
+        }
+        .announce .announce-mini {
+            display: none;
+            width: 36px;
+            height: 36px;
+            padding: 0;
+            align-items: center;
+            justify-content: center;
+        }
+        .announce.minimized {
+            left: auto;
+            right: 5px;
+            border-radius: 50%;
+        }
+        .announce.minimized .announce-list,
+        .announce.minimized .announce-open,
+        .announce.minimized .announce-actions {
+            display: none;
+        }
+        .announce.minimized .announce-mini {
+            display: flex;
+        }
+        .message-menu-grid button:disabled {
+            cursor: default;
+        }
+        .message-menu-grid button:disabled > * {
+            opacity: 0.35;
+        }
+        /* メッセージを長押ししたときのメニュー */
+        .message-menu {
+            position: absolute;
+            inset: 0;
+            z-index: 25;
+            display: none;
+            touch-action: none;
+        }
+        .message-menu.open {
+            display: block;
+        }
+        .message-menu-box {
+            position: absolute;
+            width: 280px;
+            height: 63px;
+        }
+        .message-menu-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1px;
+            height: 100%;
+            border-radius: 7px;
+            overflow: hidden;
+            background: #3d3d3d;
+        }
+        .message-menu-grid button {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 0;
+            background: #2b2b2b;
+            border: none;
+            color: #fff;
+            font-family: inherit;
+            font-size: 11px;
+            line-height: 14px;
+            cursor: pointer;
+            -webkit-user-select: none;
+            user-select: none;
+        }
+        .message-menu-grid button:active {
+            background: #444;
+        }
+        .message-menu-grid span {
+            color: #b8b8b8;
+        }
+        .message-menu-grid .icon {
+            width: 22px;
+            height: 22px;
+        }
+        .message-menu-arrow {
+            position: absolute;
+            top: -5px;
+            width: 10px;
+            height: 5px;
+            margin-left: -5px;
+            background: #2b2b2b;
+            clip-path: polygon(50% 0, 100% 100%, 0 100%);
+        }
+        .message-menu-box.above .message-menu-arrow {
+            top: 100%;
+            clip-path: polygon(0 0, 100% 0, 50% 100%);
+        }
+        .message-menu-box.overlap .message-menu-arrow {
+            display: none;
+        }
+        .chat-image {
+            max-width: 65%;
+            max-height: 50vh;
+            border-radius: 16px;
+            display: block;
+            cursor: pointer;
+        }
+        /* 右上のメニューから開く画面 */
+        .menu-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            width: 100%;
+            max-width: 480px;
+            height: 100dvh;
+            margin: 0 auto;
+            box-sizing: border-box;
+            background: #fff;
+            color: #131112;
+            overflow-y: auto;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateX(100vw);
+            transition: transform 0.3s, opacity 0.3s, visibility 0.3s;
+            z-index: 90;
+        }
+        .menu-screen.open {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(0);
+        }
+        .menu-screen button {
+            background: none;
+            border: none;
+            color: inherit;
+            font-family: inherit;
+            cursor: pointer;
+        }
+        .menu-header {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            min-height: 52px;
+            padding: 10px;
+            box-sizing: border-box;
+        }
+        .menu-header button {
+            padding: 4px;
+            flex-shrink: 0;
+        }
+        .menu-name {
+            font-size: 16px;
+            font-weight: bold;
+            line-height: 1.3;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        .menu-actions {
+            display: flex;
+            padding: 8px 0 20px;
+            border-bottom: 1px solid #ececec;
+        }
+        .menu-actions button {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            padding: 4px;
+            font-size: 11px;
+            font-weight: bold;
+            line-height: 1.4;
+        }
+        .menu-actions .icon {
+            width: 28px;
+            height: 28px;
+        }
+        .menu-screen .menu-actions button:disabled {
+            color: #b7b7b7;
+            cursor: default;
+        }
+        /* 通知オフ中に名前の横へ出すアイコン */
+        .menu-muted {
+            display: none;
+            flex-shrink: 0;
+            color: #b7b7b7;
+        }
+        .menu-muted.show {
+            display: block;
+        }
+        .menu-muted .icon {
+            width: 15px;
+            height: 15px;
+        }
+        /* 操作後のお知らせ */
+        .menu-toast,
+        .copy-toast,
+        .menu-snackbar {
+            position: fixed;
+            left: 50%;
+            z-index: 92;
+            box-sizing: border-box;
+            border-radius: 7px;
+            color: #fff;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.2s, visibility 0.2s;
+        }
+        .menu-toast.show,
+        .copy-toast.show,
+        .menu-snackbar.show {
+            opacity: 1;
+            visibility: visible;
+        }
+        .menu-toast {
+            top: 48%;
+            transform: translate(-50%, -50%);
+            padding: 16px 23px;
+            background: rgba(0,0,0,0.8);
+            font-size: 14px;
+            line-height: 21px;
+            white-space: nowrap;
+            pointer-events: none;
+        }
+        .copy-toast {
+            bottom: calc(64px + env(safe-area-inset-bottom));
+            z-index: 97;
+            transform: translateX(-50%);
+            padding: 0 21px;
+            border-radius: 22px;
+            background: rgba(0,0,0,0.66);
+            font-size: 15px;
+            line-height: 44px;
+            white-space: nowrap;
+            pointer-events: none;
+        }
+        .menu-snackbar {
+            bottom: calc(15px + env(safe-area-inset-bottom));
+            transform: translateX(-50%);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+            width: calc(100% - 26px);
+            max-width: 454px;
+            min-height: 64px;
+            padding: 12px 21px 12px 16px;
+            background: rgba(0,0,0,0.4);
+            font-size: 13px;
+            line-height: 1.2;
+        }
+        .menu-snackbar span {
+            font-weight: bold;
+            overflow-wrap: anywhere;
+        }
+        .menu-snackbar button {
+            flex-shrink: 0;
+            padding: 4px 0;
+            background: none;
+            border: none;
+            color: inherit;
+            font-family: inherit;
+            font-size: 13px;
+            cursor: pointer;
+        }
+        .menu-screen .menu-media {
+            display: block;
+            width: 100%;
+            padding: 16px 16px 10px;
+            margin-top: 10px;
+            box-sizing: border-box;
+            text-align: left;
+        }
+        .menu-screen .menu-media:active {
+            background: #f4f4f4;
+        }
+        .menu-media-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+        .menu-media-title .icon {
+            width: 19px;
+            height: 19px;
+        }
+        .menu-media-title .menu-chevron {
+            margin-left: auto;
+            color: #999;
+        }
+        .menu-screen .menu-row {
+            display: flex;
+            align-items: center;
+            width: 100%;
+            height: 50px;
+            padding: 0 16px;
+            box-sizing: border-box;
+        }
+        .menu-screen .menu-row:active {
+            background: #f4f4f4;
+        }
+        .menu-row .menu-media-title {
+            flex: 1;
+        }
+        .menu-photos {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1px;
+            margin-top: 10px;
+            border-radius: 7px;
+            overflow: hidden;
+        }
+        .menu-photos img {
+            display: block;
+            width: 100%;
+            aspect-ratio: 1;
+            object-fit: cover;
+        }
+        /* 写真・動画／リンク／ファイルの画面 */
+        .media-screen {
+            z-index: 95;
+        }
+        .media-top {
+            position: sticky;
+            top: 0;
+            z-index: 1;
+            background: #fff;
+            border-bottom: 1px solid #ececec;
+        }
+        .media-tabs {
+            display: flex;
+            justify-content: space-around;
+            padding: 0 10px;
+        }
+        .menu-screen .media-tab {
+            height: 51px;
+            margin-bottom: -1px;
+            padding: 2px 3px 0;
+            border-bottom: 2px solid transparent;
+            color: #b7b7b7;
+            font-size: 14px;
+            font-weight: bold;
+        }
+        .menu-screen .media-tab.active {
+            color: #000;
+            border-bottom-color: #000;
+        }
+        .media-month {
+            padding: 17px 16px 5px;
+            color: #555;
+            font-size: 13px;
+            line-height: 19px;
+        }
+        .media-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2px;
+        }
+        .media-grid img {
+            display: block;
+            width: 100%;
+            aspect-ratio: 1;
+            object-fit: cover;
+            cursor: pointer;
+        }
+        .media-link {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 7px 16px 16px;
+        }
+        .media-link-main {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex: 1;
+            min-width: 0;
+            color: inherit;
+            text-decoration: none;
+        }
+        .menu-screen .media-more {
+            flex-shrink: 0;
+            margin-right: -8px;
+            padding: 8px;
+            color: #aaa;
+        }
+        /* リンクの「…」を押したときのメニュー */
+        .link-menu {
+            position: fixed;
+            inset: 0;
+            z-index: 96;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            max-width: 480px;
+            margin: 0 auto;
+            background: rgba(0,0,0,0.6);
+        }
+        .link-menu.open {
+            display: flex;
+        }
+        .link-menu-box {
+            width: 280px;
+            padding: 6px 0;
+            border-radius: 2px;
+            background: #fff;
+        }
+        .link-menu-box button {
+            display: block;
+            width: 100%;
+            height: 48px;
+            padding: 0 25px;
+            background: none;
+            border: none;
+            color: #444;
+            font-family: inherit;
+            font-size: 15px;
+            text-align: left;
+            cursor: pointer;
+        }
+        .link-menu-box button:active {
+            background: #f4f4f4;
+        }
+        .media-link-thumb {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 60px;
+            height: 60px;
+            flex-shrink: 0;
+            border-radius: 6px;
+            background: #f5f5f5;
+            color: #c4c4c4;
+        }
+        .media-link-text {
+            flex: 1;
+            min-width: 0;
+            font-size: 13px;
+            line-height: 20px;
+        }
+        .media-link-text div {
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        .media-link-title {
+            font-size: 14px;
+        }
+        .media-link-domain {
+            color: #4a72d0;
+        }
+        .media-link-date {
+            color: #777;
+        }
+        .media-empty {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            min-height: calc(100dvh - 104px);
+            padding: 0 46px;
+            box-sizing: border-box;
+            text-align: center;
+            color: #999;
+            font-size: 13px;
+            line-height: 1.25;
+        }
+        .media-empty strong {
+            color: #131112;
+            font-size: 16px;
+            line-height: 1.5;
+        }
+        .profile-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            width: 100%;
+            max-width: 480px;
+            height: 100dvh;
+            background: #000000;
+            opacity: 0;
+            visibility: hidden;
+            transition: transform 0.3s, opacity 0.3s, visibility 0.3s;
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 0 20px;
+            box-sizing: border-box;
+            margin-left: auto;
+            margin-right: auto;
+            transform: translateX(100vw);
+        }
+        .profile-screen.open {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(0);
+        }
+        .profile-screen .avatar {
+            width: min(108px, 14.4dvh);
+            height: min(108px, 14.4dvh);
+            margin: 47.4dvh 0 0;
+            border-radius: 50%;
+            object-fit: cover;
+            background: #e5e5e5;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+        .profile-name {
+            font-size: 24px;
+            font-weight: normal;
+            color: #ffffff;
+            line-height: 1.3;
+            margin: 8px 0 0;
+            text-align: center;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 100%;
+        }
+        .profile-close {
+            position: absolute;
+            top: 9px;
+            left: 8px;
+            color: #ffffff;
+            padding: 6px;
+        }
+        .profile-close .icon {
+            width: 27px;
+            height: 27px;
+        }
+        .profile-close:hover {
+            opacity: 0.8;
+        }
+        .profile-birthday {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            margin-top: 6px;
+            color: #ffffff;
+            font-size: 14px;
+            line-height: 1.4;
+        }
+        .profile-birthday[hidden] {
+            display: none;
+        }
+        .profile-birthday .icon {
+            width: 15px;
+            height: 15px;
+        }
+        .profile-actions {
+            position: absolute;
+            left: 0;
+            right: 0;
+            top: calc(81.5% - 22px);
+            display: flex;
+            justify-content: center;
+            gap: 4px;
+        }
+        .profile-actions button {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            width: 96px;
+            padding: 8px 0;
+            background: none;
+            border: none;
+            color: #ffffff;
+            font-family: inherit;
+            font-size: 12px;
+            cursor: pointer;
+        }
+        .profile-actions button:hover {
+            opacity: 0.8;
+        }
+        .profile-actions .icon {
+            width: 29px;
+            height: 29px;
+            fill: currentColor;
+        }
+        .image-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            width: 100%;
+            max-width: 480px;
+            height: 100vh;
+            background: #000000;
+            opacity: 0;
+            visibility: hidden;
+            transition: transform 0.3s, opacity 0.3s, visibility 0.3s;
+            z-index: 200;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: zoom-out;
+            transform: translateX(100vw);
+            overflow: hidden;
+            box-sizing: border-box;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .image-modal.open {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(0);
+        }
+        .image-modal img {
+            max-width: 100%;
+            max-height: calc(100vh - 80px);
+            width: 100%;
+            object-fit: contain;
+            border-radius: 0;
+        }
+        .image-modal-close {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            font-size: 32px;
+            color: #ffffff;
+            padding: 4px 10px;
+            z-index: 210;
+        }
+        .image-modal-close:hover {
+            opacity: 0.8;
+        }
+        /* 通話ボタンを押したときに、ヘッダーの下に開くメニュー */
+        .call-menu {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            justify-content: center;
+            padding: 12px 0 18px;
+            background: #fff;
+        }
+        .chat-header.call-menu-open {
+            background: #fff;
+        }
+        .chat-header.call-menu-open .call-menu {
+            display: flex;
+        }
+        .call-menu button {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 24px;
+            background: none;
+            border: none;
+            color: #777;
+            font-family: inherit;
+            font-size: 12px;
+            cursor: pointer;
+        }
+        .call-menu .icon {
+            fill: currentColor;
+            color: #444;
+        }
+        /* 通話画面 */
+        .call-screen {
+            position: fixed;
+            inset: 0;
+            z-index: 98;
+            max-width: 480px;
+            margin: 0 auto;
+            overflow: hidden;
+            background: #444;
+            color: #fff;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.2s, visibility 0.2s;
+            -webkit-user-select: none;
+            user-select: none;
+        }
+        .call-screen.open {
+            opacity: 1;
+            visibility: visible;
+        }
+        /* ぼかしで透ける縁が見えないよう、画面より大きくする */
+        .call-bg {
+            position: absolute;
+            top: -20%;
+            left: -20%;
+            width: 140%;
+            height: 140%;
+            object-fit: cover;
+            filter: blur(40px) brightness(0.6);
+        }
+        .call-info {
+            position: absolute;
+            top: 13%;
+            left: 20px;
+            right: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .call-avatar {
+            width: min(40vw, 22vh, 160px);
+            aspect-ratio: 1;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+        .call-name {
+            max-width: 100%;
+            margin-top: 18px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            font-size: 22px;
+            font-weight: bold;
+            line-height: 1.4;
+        }
+        .call-dots {
+            display: flex;
+            gap: 5px;
+            margin-top: 10px;
+        }
+        .call-dots span {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #2fd571;
+            animation: call-dot 1.2s ease-in-out infinite both;
+        }
+        .call-dots span:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+        .call-dots span:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+        @keyframes call-dot {
+            0%, 60%, 100% { transform: scale(0.5); opacity: 0.5; }
+            30% { transform: scale(1.2); opacity: 1; }
+        }
+        .call-time,
+        .call-bars {
+            display: none;
+        }
+        .call-time {
+            margin-top: 4px;
+            font-size: 15px;
+            line-height: 1.4;
+            font-variant-numeric: tabular-nums;
+        }
+        .call-bars {
+            align-items: center;
+            gap: 4.5px;
+            height: 30px;
+            margin-top: 22px;
+        }
+        .call-bars span {
+            width: 2.5px;
+            height: 100%;
+            border-radius: 2px;
+            transform: scaleY(0.2);
+            transition: transform 0.15s linear;
+        }
+        .call-screen.connected .call-dots {
+            display: none;
+        }
+        .call-screen.connected .call-time {
+            display: block;
+        }
+        .call-screen.connected .call-bars {
+            display: flex;
+        }
+        .call-actions {
+            position: absolute;
+            bottom: calc(9% + env(safe-area-inset-bottom));
+            left: 0;
+            right: 0;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            align-items: center;
+            justify-items: center;
+        }
+        .call-action {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            font-size: 11px;
+            line-height: 1.25;
+            text-align: center;
+            /* ×ボタンの上の段に置く */
+            transform: translateY(-96px);
+            padding: 0;
+            background: none;
+            border: none;
+            color: inherit;
+            font-family: inherit;
+            cursor: pointer;
+        }
+        /* 1行の文言に変わっても、アイコンの位置を動かさない */
+        .call-action span {
+            min-height: 2.5em;
+        }
+        .call-action .icon {
+            width: 30px;
+            height: 30px;
+        }
+        .call-end {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 62px;
+            height: 62px;
+            padding: 0;
+            border: none;
+            border-radius: 50%;
+            background: #ff334b;
+            color: #fff;
+            cursor: pointer;
+        }
+        .call-end .icon {
+            width: 22px;
+            height: 22px;
+            stroke-width: 4.5;
+        }
+        /* 通話の履歴メッセージ */
+        .bubble.call-bubble {
+            width: 200px;
+            padding: 0;
+            cursor: pointer;
+        }
+        .call-main {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            min-height: 64px;
+            padding: 8px 12px;
+            box-sizing: border-box;
+        }
+        .call-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(0,0,0,0.07);
+        }
+        .call-icon .icon {
+            width: 20px;
+            height: 20px;
+            fill: currentColor;
+        }
+        .call-title {
+            font-size: 14px;
+            font-weight: bold;
+            line-height: 1.2;
+        }
+        .call-duration {
+            margin-top: 2px;
+            color: rgba(0,0,0,0.5);
+            font-size: 12px;
+            line-height: 1.2;
+        }
+        #password-screen {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            width: 100vw;
+            background: #f5f6f7;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+        .pw-card {
+            width: 100%;
+            max-width: 400px;
+            background: #ffffff;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            padding: 32px;
+            box-sizing: border-box;
+        }
+        .pw-header {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            margin-bottom: 32px;
+        }
+        .pw-logo {
+            color: #06c755;
+            font-weight: 800;
+            font-size: 36px;
+            letter-spacing: 1px;
+            margin-bottom: 16px;
+        }
+        .pw-title {
+            font-size: 18px;
+            font-weight: bold;
+            color: #111111;
+            margin: 0 0 8px 0;
+        }
+        .pw-desc {
+            font-size: 14px;
+            color: #8c8c8c;
+            margin: 0;
+        }
+        .pw-field {
+            margin-bottom: 24px;
+        }
+        .pw-label {
+            display: block;
+            font-size: 13px;
+            color: #8c8c8c;
+            margin-bottom: 8px;
+        }
+        .pw-input-wrapper {
+            position: relative;
+        }
+        .pw-input {
+            width: 100%;
+            height: 46px;
+            padding: 0 14px;
+            font-size: 16px;
+            border: 1px solid #dfdfdf;
+            border-radius: 6px;
+            box-sizing: border-box;
+            outline: none;
+            font-family: inherit;
+            color: #111111;
+        }
+        .pw-input:focus {
+            border-color: #06c755;
+        }
+        .pw-toggle {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+            color: #8c8c8c;
+            padding: 0;
+            line-height: 1;
+        }
+        .pw-toggle:hover {
+            color: #111111;
+        }
+        .pw-error {
+            color: #d50000;
+            font-size: 12px;
+            margin: 8px 0 0 0;
+            min-height: 1.2em;
+        }
+        .pw-btn {
+            width: 100%;
+            height: 48px;
+            font-size: 15px;
+            font-weight: bold;
+            color: #fff;
+            background: #06c755;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-family: inherit;
+        }
+        .pw-btn:hover:not(:disabled) {
+            background: #05ad4d;
+        }
+        .pw-btn:disabled {
+            background: #a3e8c0;
+            cursor: not-allowed;
+        }
+    </style>
+</head>
+<body>
+
+    <svg style="display: none;">
+        <symbol id="i-back" viewBox="0 0 24 24"><path stroke-linecap="butt" stroke-linejoin="miter" d="M15.7 3.8L7.5 12l8.2 8.2"/></symbol>
+        <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></symbol>
+        <symbol id="i-search-history" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8.2"/><path stroke-linecap="butt" stroke-linejoin="miter" d="M11 6.5v4.8l2.8 2M16.8 16.8l5 5"/></symbol>
+        <symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></symbol>
+        <symbol id="i-call" viewBox="0 0 24 24"><path d="M4 4.6l1.6-1.3a1.6 1.6 0 0 1 2.3.3l2.1 3a1.6 1.6 0 0 1-.3 2.1l-1 .9c-.4.4-.4.8-.1 1.3a17 17 0 0 0 4.9 4.9c.5.3.9.3 1.3-.1l.9-1a1.6 1.6 0 0 1 2.1-.3l3 2.1a1.6 1.6 0 0 1 .3 2.3l-1.3 1.6c-.8.9-2 1-3.2.6C10 19 5 14 3.2 7.8 2.9 6.5 3.1 5.4 4 4.6z"/></symbol>
+        <symbol id="i-talk" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" stroke="none" d="M12 2C6.2 2 1.5 6.1 1.5 11.2c0 3 1.6 5.6 4.1 7.3L5 22l4.3-2c.9.2 1.8.3 2.7.3 5.8 0 10.5-4.1 10.5-9.1S17.8 2 12 2zM7.5 9.8a1.4 1.4 0 1 1 0 2.8 1.4 1.4 0 0 1 0-2.8zM12 9.8a1.4 1.4 0 1 1 0 2.8 1.4 1.4 0 0 1 0-2.8zM16.5 9.8a1.4 1.4 0 1 1 0 2.8 1.4 1.4 0 0 1 0-2.8z"/></symbol>
+        <symbol id="i-cake" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 1.5c1.3 1.6 2 2.6 2 3.6a2 2 0 0 1-4 0c0-1 .7-2 2-3.6zM11 8h2v3h5a3 3 0 0 1 3 3v1.2c-1.5 0-1.5 1.3-3 1.3s-1.5-1.3-3-1.3-1.5 1.3-3 1.3-1.5-1.3-3-1.3-1.5 1.3-3 1.3-1.5-1.3-3-1.3V14a3 3 0 0 1 3-3h5zM3 17.2c1.5 0 1.5 1.3 3 1.3s1.5-1.3 3-1.3 1.5 1.3 3 1.3 1.5-1.3 3-1.3 1.5 1.3 3 1.3 1.5-1.3 3-1.3V22H3z"/></symbol>
+        <symbol id="i-call-mic" viewBox="0 0 24 24"><rect x="7.5" y="1.5" width="9" height="14.5" rx="4.5" fill="currentColor" stroke="none"/><path stroke-linecap="butt" d="M4 11.5v.7a8 7.4 0 0 0 16 0v-.7M12 19.6V23"/></symbol>
+        <symbol id="i-call-mic-off" viewBox="0 0 24 24"><rect x="7.5" y="1.5" width="9" height="14.5" rx="4.5" fill="currentColor" stroke="none"/><path stroke-linecap="butt" d="M4 11.5v.7a8 7.4 0 0 0 16 0v-.7M12 19.6V23"/><path stroke="#ff334b" stroke-width="2" d="M3 2.5l18 19"/></symbol>
+        <symbol id="i-call-speaker" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M2.8 7.5h4.4l5.2-4.2a.8.8 0 0 1 1.3.6v16.2a.8.8 0 0 1-1.3.6l-5.2-4.2H2.8A1.3 1.3 0 0 1 1.5 15.2V8.8a1.3 1.3 0 0 1 1.3-1.3z"/><path d="M17 8.8a5 5 0 0 1 0 6.4"/><path opacity=".6" d="M19.8 6.3a9 9 0 0 1 0 11.4"/></symbol>
+        <symbol id="i-call-speaker-on" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M2.8 7.5h4.4l5.2-4.2a.8.8 0 0 1 1.3.6v16.2a.8.8 0 0 1-1.3.6l-5.2-4.2H2.8A1.3 1.3 0 0 1 1.5 15.2V8.8a1.3 1.3 0 0 1 1.3-1.3z"/><path stroke="#2fd571" d="M17 8.8a5 5 0 0 1 0 6.4"/><path stroke="#2fd571" d="M19.8 6.3a9 9 0 0 1 0 11.4"/></symbol>
+        <symbol id="i-menu" viewBox="0 0 24 24"><path stroke-linecap="butt" stroke-linejoin="miter" d="M4.5 6h15M4.5 12h15M4.5 18h15"/></symbol>
+        <symbol id="i-plus" viewBox="0 0 24 24"><path stroke-linecap="butt" stroke-linejoin="miter" d="M12 3v18M3 12h18"/></symbol>
+        <symbol id="i-camera" viewBox="0 0 24 24"><path d="M8.3 2.6h7.4l1.4 2.6H19a3 3 0 0 1 3 3v10.2a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V8.2a3 3 0 0 1 3-3h1.9z"/><circle cx="12" cy="13" r="3.6"/></symbol>
+        <symbol id="i-image" viewBox="0 0 24 24"><rect x="2.5" y="2.5" width="19" height="19" rx="3"/><path fill="currentColor" stroke="none" d="M11.3 8.6a.8.8 0 0 1 1.3 0l4 6.2a.8.8 0 0 1-.7 1.2H8a.8.8 0 0 1-.7-1.2z"/><circle fill="currentColor" stroke="none" cx="16.6" cy="7.6" r="1.2"/></symbol>
+        <symbol id="i-smile" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8.7 14.7c1.9 1.5 4.7 1.5 6.6 0"/><circle fill="currentColor" stroke="none" cx="8.6" cy="10" r="1.3"/><circle fill="currentColor" stroke="none" cx="15.4" cy="10" r="1.3"/></symbol>
+        <symbol id="i-mic" viewBox="0 0 24 24"><rect x="7.8" y="2" width="8.4" height="14" rx="4.2"/><path stroke-linecap="butt" stroke-linejoin="miter" d="M4 11.5v.7a8 7.4 0 0 0 16 0v-.7M12 19.6V23"/></symbol>
+        <symbol id="i-send" viewBox="0 0 24 24"><path d="M4 4l17 8-17 8 2.5-8z"/></symbol>
+        <symbol id="i-up" viewBox="0 0 24 24"><path d="M5 15l7-7 7 7"/></symbol>
+        <symbol id="i-down" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></symbol>
+        <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 22V3.5M4.5 11L12 3.5l7.5 7.5"/></symbol>
+        <symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="M12 2v18.5M4.5 13l7.5 7.5 7.5-7.5"/></symbol>
+        <symbol id="i-next" viewBox="0 0 24 24"><path stroke-linecap="butt" stroke-linejoin="miter" d="M8.3 3.8l8.2 8.2-8.2 8.2"/></symbol>
+        <symbol id="i-speaker" viewBox="0 0 24 24"><path d="M4 7.5h3.5l5.2-4.2a.8.8 0 0 1 1.3.6v16.2a.8.8 0 0 1-1.3.6L7.5 16.5H4A1.8 1.8 0 0 1 2.2 14.7V9.3A1.8 1.8 0 0 1 4 7.5zM17 8.8a5 5 0 0 1 0 6.4M19.8 6.3a9 9 0 0 1 0 11.4"/></symbol>
+        <symbol id="i-speaker-off" viewBox="0 0 24 24"><path fill="currentColor" d="M4 7.5h3.5l5.2-4.2a.8.8 0 0 1 1.3.6v16.2a.8.8 0 0 1-1.3.6L7.5 16.5H4A1.8 1.8 0 0 1 2.2 14.7V9.3A1.8 1.8 0 0 1 4 7.5z"/><path stroke="#fff" stroke-width="5" stroke-linecap="butt" d="M3.3 3.3l15 17.2"/><path stroke-width="2" stroke-linecap="butt" d="M3.3 3.3l15 17.2"/></symbol>
+        <symbol id="i-muted" viewBox="0 0 24 24"><path d="M8 7.5l7.5-5v19l-7.5-5H3.5v-9zM3 2.5l18.5 19"/></symbol>
+        <symbol id="i-unblock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.6" fill="currentColor" stroke="none"/><path stroke="#fff" stroke-width="2" stroke-linecap="butt" d="M6.5 12h11"/></symbol>
+        <symbol id="i-invite" viewBox="0 0 24 24"><path stroke-linecap="butt" d="M1.5 21.5v-1.8c0-2 1.2-3.3 3-4l2-.8c.9-.4 1-1.3.5-2C5.9 11.5 5.3 9.7 5.3 7.7 5.3 4.5 7.3 2.5 10 2.5s4.7 2 4.7 5.2c0 2-.6 3.8-1.7 5.2-.5.7-.4 1.6.5 2l2 .8c1.8.7 3 2 3 4v1.8M19.5 7.5v8M15.5 11.5h8"/></symbol>
+        <symbol id="i-block" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.8"/><path d="M5.2 18.8L18.8 5.2"/></symbol>
+        <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2.5"/><path d="M16 8V5.5A2.5 2.5 0 0 0 13.5 3h-8A2.5 2.5 0 0 0 3 5.5v8A2.5 2.5 0 0 0 5.5 16H8"/></symbol>
+        <symbol id="i-trash" viewBox="0 0 24 24"><path d="M2.5 6h19M8.5 6V3h7v3M4.5 6l1 14a1.8 1.8 0 0 0 1.8 1.6h9.4a1.8 1.8 0 0 0 1.8-1.6l1-14M9.7 10.5V17M14.3 10.5V17"/></symbol>
+        <symbol id="i-reply" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M9 3.5L1.5 8 9 12.5z"/><path d="M8 8h4c6 0 10 4.5 10 11.5"/></symbol>
+        <symbol id="i-announce" viewBox="0 0 24 24"><path d="M14 6.5L21 3v15l-7-3.5H5.5A2.5 2.5 0 0 1 3 12V9a2.5 2.5 0 0 1 2.5-2.5zM6.5 14.5V20a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1v-5.5"/></symbol>
+        <symbol id="i-link" viewBox="0 0 24 24"><path transform="rotate(45 12 12)" d="M10.5 16.3H6a4.3 4.3 0 0 1 0-8.6h3a4.3 4.3 0 0 1 4.3 4.3M13.5 7.7H18a4.3 4.3 0 0 1 0 8.6h-3a4.3 4.3 0 0 1-4.3-4.3"/></symbol>
+        <symbol id="i-folder" viewBox="0 0 24 24"><path d="M2.5 6a2 2 0 0 1 2-2h4.3l2.4 2.6h8.3a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2h-15a2 2 0 0 1-2-2z"/></symbol>
+        <symbol id="i-more" viewBox="0 0 24 24"><g fill="currentColor" stroke="none"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></g></symbol>
+        <symbol id="i-switch" viewBox="0 0 24 24"><path d="M4 8h15l-4-4M20 16H5l4 4"/></symbol>
+    </svg>
+
+    <div id="password-screen">
+        <div class="pw-card">
+            <div class="pw-header">
+                <div class="pw-logo">LIME</div>
+                <h1 class="pw-title">ログイン</h1>
+                <p class="pw-desc">パスワードを入力してください</p>
+            </div>
+            <div class="pw-field">
+                <label class="pw-label">パスワード</label>
+                <div class="pw-input-wrapper">
+                    <input type="password" id="pw-input" class="pw-input" placeholder="パスワードを入力">
+                    <button type="button" id="pw-toggle" class="pw-toggle" aria-label="パスワードの表示切替"><i class="fa-solid fa-eye"></i></button>
+                </div>
+                <p id="pw-error" class="pw-error"></p>
+            </div>
+            <button id="pw-unlock" class="pw-btn">ログイン</button>
+        </div>
+    </div>
+
+    <div id="chat-screen" style="display: none;">
+        <div class="chat-header">
+        <div class="header-left">
+            <button id="header-back" class="header-back"><svg class="icon" aria-hidden="true"><use href="#i-back"/></svg></button>
+            <button id="search-back" class="search-back"><svg class="icon" aria-hidden="true"><use href="#i-back"/></svg></button>
+            <button id="select-back" class="select-back" title="戻る"><svg class="icon" aria-hidden="true"><use href="#i-back"/></svg></button>
+            <span class="select-title">メッセージを削除</span>
+            <span class="header-name" id="header-name">相手</span>
+            <a href="#" id="switch-anchor" class="switch-anchor"><svg class="icon" aria-hidden="true"><use href="#i-switch"/></svg></a>
+        </div>
+        <div class="search-wrapper">
+            <button id="search-btn" class="search-btn" title="検索"><svg class="icon" aria-hidden="true"><use href="#i-search-history"/></svg></button>
+            <button id="call-btn" class="call-btn" title="通話"><svg class="icon" aria-hidden="true"><use href="#i-call"/></svg></button>
+            <button id="menu-btn" class="menu-btn" title="メニュー"><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg></button>
+            <label for="search-input" class="search-icon"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg></label>
+            <input type="search" autocomplete="off" id="search-input" class="search-input" placeholder="メッセージ">
+            <button id="search-clear" class="search-clear" title="クリア"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+        </div>
+        <div class="call-menu" id="call-menu">
+            <button id="call-start"><svg class="icon" aria-hidden="true"><use href="#i-call"/></svg><span>音声通話</span></button>
+        </div>
+        </div>
+        <div class="announce" id="announce">
+            <div class="announce-list" id="announce-list"></div>
+            <button class="announce-toggle announce-open" title="開く"><svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></button>
+            <div class="announce-actions">
+                <button id="announce-dismiss">今後は表示しない</button>
+                <button id="announce-minimize">最小化</button>
+                <button class="announce-toggle" title="閉じる"><svg class="icon" aria-hidden="true"><use href="#i-up"/></svg></button>
+            </div>
+            <button class="announce-mini" id="announce-mini" title="アナウンスを表示"><svg class="icon" aria-hidden="true"><use href="#i-announce"/></svg></button>
+        </div>
+        <div class="chat-container" id="chat-container"></div>
+        <div class="reply-bar" id="reply-bar">
+            <img id="reply-icon" src="" alt="">
+            <div class="reply-bar-body">
+                <div id="reply-name"></div>
+                <div id="reply-text"></div>
+            </div>
+            <button id="reply-cancel" title="リプライをやめる"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+        </div>
+        <div class="delete-bar"><button class="delete-btn" id="delete-btn">削除</button></div>
+    <div class="chat-footer">
+        <div class="footer-blocked">ブロック中</div>
+        <div class="footer-left">
+            <button id="footer-expand" class="footer-action-btn footer-expand" title="アイコンを表示"><svg class="icon" aria-hidden="true"><use href="#i-next"/></svg></button>
+            <button class="footer-action-btn footer-plus" title="追加"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></button>
+            <button class="footer-action-btn footer-camera" title="カメラ"><svg class="icon" aria-hidden="true"><use href="#i-camera"/></svg></button>
+            <button class="footer-action-btn footer-image" title="画像"><svg class="icon" aria-hidden="true"><use href="#i-image"/></svg></button>
+        </div>
+        <div class="footer-input-wrapper">
+            <!-- input だと Chrome がキーボード上に自動入力バー（パスワード・カード・住所）を出すため textarea にする -->
+            <textarea id="footer-input" class="footer-input" placeholder="" rows="1" autocomplete="off" enterkeyhint="send"></textarea>
+            <button class="footer-emoji" title="スタンプ"><svg class="icon" aria-hidden="true"><use href="#i-smile"/></svg></button>
+        </div>
+        <button class="footer-mic" title="音声入力"><svg class="icon" aria-hidden="true"><use href="#i-mic"/></svg></button>
+        <button id="footer-send" class="footer-send" title="送信"><svg class="icon" aria-hidden="true"><use href="#i-send"/></svg></button>
+    </div>
+        <div class="message-menu" id="message-menu">
+            <div class="message-menu-box" id="message-menu-box">
+                <div class="message-menu-arrow" id="message-menu-arrow"></div>
+                <div class="message-menu-grid">
+                    <button data-action="copy"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg><span>コピー</span></button>
+                    <button data-action="reply"><svg class="icon" aria-hidden="true"><use href="#i-reply"/></svg><span>リプライ</span></button>
+                    <button data-action="announce"><svg class="icon" aria-hidden="true"><use href="#i-announce"/></svg><span>アナウンス</span></button>
+                    <button data-action="trash"><svg class="icon" aria-hidden="true"><use href="#i-trash"/></svg><span>削除</span></button>
+                </div>
+            </div>
+        </div>
+        <button id="jump-top" class="jump-btn jump-btn-top" title="一番上へ"><svg class="icon" aria-hidden="true"><use href="#i-arrow-up"/></svg></button>
+        <button id="jump-bottom" class="jump-btn jump-btn-bottom" title="一番下へ"><svg class="icon" aria-hidden="true"><use href="#i-arrow-down"/></svg></button>
+    </div>
+
+    <div class="menu-screen" id="menu-screen">
+        <div class="menu-header">
+            <button id="menu-back" title="戻る"><svg class="icon" aria-hidden="true"><use href="#i-back"/></svg></button>
+            <span class="menu-name" id="menu-name"></span>
+            <span class="menu-muted" id="menu-muted"><svg class="icon" aria-hidden="true"><use href="#i-muted"/></svg></span>
+        </div>
+        <div class="menu-actions">
+            <button id="menu-notify"><svg class="icon" aria-hidden="true"><use href="#i-speaker"/></svg><span>通知オフ</span></button>
+            <button id="menu-invite"><svg class="icon" aria-hidden="true"><use href="#i-invite"/></svg><span>招待</span></button>
+            <button id="menu-block"><svg class="icon" aria-hidden="true"><use href="#i-block"/></svg><span>ブロック</span></button>
+        </div>
+        <button class="menu-media" id="menu-media">
+            <span class="menu-media-title"><svg class="icon" aria-hidden="true"><use href="#i-image"/></svg>写真・動画<svg class="icon menu-chevron" aria-hidden="true"><use href="#i-next"/></svg></span>
+            <span class="menu-photos" id="menu-photos"></span>
+        </button>
+        <button class="menu-row" id="menu-link"><span class="menu-media-title"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg>リンク<svg class="icon menu-chevron" aria-hidden="true"><use href="#i-next"/></svg></span></button>
+        <button class="menu-row" id="menu-file"><span class="menu-media-title"><svg class="icon" aria-hidden="true"><use href="#i-folder"/></svg>ファイル<svg class="icon menu-chevron" aria-hidden="true"><use href="#i-next"/></svg></span></button>
+    </div>
+
+    <div class="menu-toast" id="menu-toast" role="status"></div>
+    <div class="menu-snackbar" id="menu-snackbar" role="status">
+        <span id="menu-snackbar-text"></span>
+        <button id="menu-snackbar-btn">トークルーム削除</button>
+    </div>
+
+    <div class="menu-screen media-screen" id="media-screen">
+        <div class="media-top">
+            <div class="menu-header">
+                <button id="media-back" title="戻る"><svg class="icon" aria-hidden="true"><use href="#i-back"/></svg></button>
+                <span class="menu-name" id="media-name"></span>
+            </div>
+            <div class="media-tabs">
+                <button class="media-tab" data-tab="photo">写真・動画</button>
+                <button class="media-tab" data-tab="link">リンク</button>
+                <button class="media-tab" data-tab="file">ファイル</button>
+            </div>
+        </div>
+        <div id="media-body"></div>
+    </div>
+
+    <div class="link-menu" id="link-menu">
+        <div class="link-menu-box">
+            <button id="link-copy">リンクをコピー</button>
+            <button id="link-jump">メッセージに移動</button>
+        </div>
+    </div>
+    <div class="link-menu" id="announce-menu">
+        <div class="link-menu-box">
+            <button id="announce-hide">今後は表示しない</button>
+            <button id="announce-release">アナウンス解除</button>
+        </div>
+    </div>
+    <div class="link-menu delete-confirm" id="delete-confirm">
+        <div class="delete-confirm-box">
+            <p>選択したメッセージはこの端末でのみ削除されます。相手の端末からは削除されません。</p>
+            <button class="delete-btn" id="delete-ok">この端末でのみ削除</button>
+            <button class="delete-cancel" id="delete-cancel">キャンセル</button>
+        </div>
+    </div>
+    <div class="copy-toast" id="copy-toast" role="status">コピーできませんでした。</div>
+
+    <div class="call-screen" id="call-screen">
+        <img class="call-bg" id="call-bg" src="" alt="">
+        <div class="call-info">
+            <img class="call-avatar" id="call-avatar" src="" alt="">
+            <div class="call-name" id="call-name"></div>
+            <div class="call-dots"><span></span><span></span><span></span></div>
+            <div class="call-time" id="call-time"></div>
+            <div class="call-bars" id="call-bars"></div>
+        </div>
+        <div class="call-actions">
+            <button class="call-action" id="call-mic"><svg class="icon" aria-hidden="true"><use href="#i-call-mic"/></svg><span></span></button>
+            <button class="call-end" id="call-end" title="通話を終了"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+            <button class="call-action" id="call-speaker"><svg class="icon" aria-hidden="true"><use href="#i-call-speaker"/></svg><span></span></button>
+        </div>
+    </div>
+
+    <div class="profile-screen" id="profile-screen">
+        <button class="profile-close" id="profile-close" title="閉じる"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+        <img class="avatar" id="profile-avatar" src="" alt="">
+        <h1 class="profile-name" id="profile-name"></h1>
+        <div class="profile-birthday" id="profile-birthday" hidden><svg class="icon" role="img" aria-label="誕生日"><use href="#i-cake"/></svg><span id="profile-birthday-text"></span></div>
+        <div class="profile-actions">
+            <button id="profile-talk"><svg class="icon" aria-hidden="true"><use href="#i-talk"/></svg><span>トーク</span></button>
+            <button id="profile-call"><svg class="icon" aria-hidden="true"><use href="#i-call"/></svg><span>音声通話</span></button>
+        </div>
+    </div>
+
+    <div class="image-modal" id="image-modal">
+        <button class="image-modal-close" id="image-modal-close"><i class="fa-solid fa-xmark"></i></button>
+        <img id="modal-image" src="" alt="">
+    </div>
+
+    <script>
+        const ENC_ALG = { name: "AES-GCM", length: 256 };
+        const DERIVE_ALG = { name: "PBKDF2", hash: "SHA-256", iterations: 200000 };
+
+        function strToBuf(str) { return new TextEncoder().encode(str); }
+        function bufToStr(buf) { return new TextDecoder().decode(buf); }
+        function base64ToBuf(b64) {
+            const bin = atob(b64);
+            const bytes = new Uint8Array(bin.length);
+            for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+            return bytes;
+        }
+
+        async function deriveKey(password, salt) {
+            if (!crypto || !crypto.subtle) {
+                throw new Error("このブラウザ/環境では Web Crypto API (crypto.subtle) が利用できません。HTTPS または localhost で動作する Web サーバー経由で開いてください（file:// では動作しません）。");
+            }
+            const keyMaterial = await crypto.subtle.importKey(
+                "raw", strToBuf(password), { name: "PBKDF2" }, false, ["deriveKey"]
+            );
+            return await crypto.subtle.deriveKey(
+                { ...DERIVE_ALG, salt }, keyMaterial, ENC_ALG, false, ["encrypt", "decrypt"]
+            );
+        }
+
+        async function decryptChatData(encrypted, password) {
+            const salt = base64ToBuf(encrypted.salt);
+            const iv = base64ToBuf(encrypted.iv);
+            const ciphertext = base64ToBuf(encrypted.ciphertext);
+            const key = await deriveKey(password, salt);
+            const plaintextBuf = await crypto.subtle.decrypt(
+                { name: "AES-GCM", iv }, key, ciphertext
+            );
+            return JSON.parse(bufToStr(plaintextBuf));
+        }
+
+        async function loadEncryptedChat() {
+            const res = await fetch("encrypted_data.json");
+            if (!res.ok) throw new Error("encrypted_data.json の読み込みに失敗しました");
+            return await res.json();
+        }
+
+        let data = null;
+        let isSwitched = false;
+        let searchKeyword = "";
+        let container = null;
+        let jumpTop = null;
+        let jumpBottom = null;
+        function updateJumpBtns() {
+            if (!container) return;
+            const { scrollTop, scrollHeight, clientHeight } = container;
+            jumpTop.classList.toggle("show", scrollTop > 4);
+            jumpBottom.classList.toggle("show", scrollTop + clientHeight < scrollHeight - 4);
+        }
+
+        const DATE_LABEL_HIDE_DELAY = 1000;
+        let dateLabelTimer = null;
+
+        // 日付を表示し、1秒間スクロールがなければ上部に固定中の日付だけを隠す
+        function showDateLabels() {
+            clearTimeout(dateLabelTimer);
+            container.querySelectorAll(".date-label.slide-out").forEach(label => label.classList.remove("slide-out"));
+            dateLabelTimer = setTimeout(() => {
+                container.querySelectorAll(".date-label").forEach(label => {
+                    // 本来の位置（セクション先頭 + margin）からずれていれば固定中
+                    const naturalTop = label.parentElement.offsetTop + parseFloat(getComputedStyle(label).marginTop);
+                    if (label.offsetTop > naturalTop + 1) label.classList.add("slide-out");
+                });
+            }, DATE_LABEL_HIDE_DELAY);
+        }
+
+        async function main() {
+            const encrypted = await loadEncryptedChat();
+            const pwScreen = document.getElementById("password-screen");
+            const pwInput = document.getElementById("pw-input");
+            const pwToggle = document.getElementById("pw-toggle");
+            const pwUnlock = document.getElementById("pw-unlock");
+            const pwError = document.getElementById("pw-error");
+
+            pwToggle.addEventListener("click", () => {
+                const isPassword = pwInput.type === "password";
+                pwInput.type = isPassword ? "text" : "password";
+                pwToggle.innerHTML = isPassword ? '<i class="fa-solid fa-eye-slash"></i>' : '<i class="fa-solid fa-eye"></i>';
+            });
+
+            async function unlock() {
+                const password = pwInput.value;
+                if (!password) {
+                    pwError.textContent = "パスワードを入力してください";
+                    pwInput.focus();
+                    return;
+                }
+                pwUnlock.disabled = true;
+                pwError.textContent = "";
+                try {
+                    data = await decryptChatData(encrypted, password);
+                    pwScreen.style.display = "none";
+                    document.getElementById("chat-screen").style.display = "flex";
+                    setupChatUI();
+                } catch (e) {
+                    pwError.textContent = "復号に失敗しました: " + e.message;
+                    pwUnlock.disabled = false;
+                    pwUnlock.textContent = "ログイン";
+                    pwInput.focus();
+                }
+            }
+
+            pwUnlock.addEventListener("click", unlock);
+            pwInput.addEventListener("keydown", (e) => {
+                if (e.key === "Enter") unlock();
+            });
+            pwInput.focus();
+
+            function logout() {
+                data = null;
+                isSwitched = false;
+                cancelReply();
+                isAnnounceExpanded = false;
+                announceMinimizedBy.clear();
+                mutedUsers.clear();
+                blockedUsers.clear();
+                searchKeyword = "";
+                pwUnlock.disabled = false;
+                pwUnlock.textContent = "ログイン";
+                document.getElementById("chat-screen").style.display = "none";
+                pwScreen.style.display = "flex";
+                pwInput.value = "";
+                pwError.textContent = "";
+                pwInput.focus();
+                history.replaceState(null, "", location.pathname);
+            }
+
+            const header = document.querySelector(".chat-header");
+            container = document.getElementById("chat-container");
+            let isChatUIBound = false;
+
+            // ログインのたびに呼ばれる。イベント登録は二重にならないよう初回だけ行う
+            function setupChatUI() {
+                if (!isChatUIBound) {
+                    bindChatEvents();
+                    isChatUIBound = true;
+                }
+                if (data && data.messages) {
+                    const me = getCurrentUser();
+                    data.messages.forEach(msg => {
+                        if (msg.sender === me && !msg.sentWhileBlocked) {
+                            msg.read = true;
+                        }
+                    });
+                }
+                renderChatData();
+                updateJumpBtns();
+                updateContainerPadding();
+                scrollToLatest();
+            }
+
+            function bindChatEvents() {
+                document.getElementById("switch-anchor").addEventListener("click", (e) => {
+                    e.preventDefault();
+                    isSwitched = !isSwitched;
+                    cancelReply();
+                    isAnnounceExpanded = false;
+                    if (data && data.messages) {
+                        const me = getCurrentUser();
+                        data.messages.forEach(msg => {
+                            if (msg.sender === me && !msg.sentWhileBlocked) {
+                                msg.read = true;
+                            }
+                        });
+                    }
+                    const scrollTop = container.scrollTop;
+                    renderChatData();
+                    container.scrollTop = scrollTop;
+                    updateJumpBtns();
+                });
+                const searchBack = document.getElementById("search-back");
+                const searchBtn = document.getElementById("search-btn");
+                const menuBtn = document.getElementById("menu-btn");
+                const searchInput = document.getElementById("search-input");
+                const searchClear = document.getElementById("search-clear");
+                function exitSearch() {
+                    header.classList.remove("search-active");
+                    searchInput.style.display = "none";
+                    searchClear.style.display = "none";
+                    menuBtn.style.display = "flex";
+                    searchInput.value = "";
+                    searchKeyword = "";
+                    renderChatData();
+                    updateJumpBtns();
+                    updateContainerPadding();
+                }
+                searchBack.addEventListener("click", (e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    exitSearch();
+                });
+                searchBtn.addEventListener("click", (e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    menuBtn.style.display = "none";
+                    if (header.classList.contains("search-active")) {
+                        exitSearch();
+                    } else {
+                        header.classList.add("search-active");
+                        searchInput.style.display = "block";
+                        searchInput.focus();
+                        updateContainerPadding();
+                    }
+                });
+                searchInput.addEventListener("input", () => {
+                    searchKeyword = searchInput.value;
+                    searchClear.style.display = searchInput.value ? "inline-block" : "none";
+                    renderChatData();
+                    updateJumpBtns();
+                });
+                searchClear.addEventListener("click", () => {
+                    searchInput.value = "";
+                    searchKeyword = "";
+                    searchClear.style.display = "none";
+                    renderChatData();
+                    updateJumpBtns();
+                    searchInput.focus();
+                });
+                document.getElementById("header-name").addEventListener("click", () => {
+                    openProfile(getPartner());
+                });
+                document.getElementById("header-back").addEventListener("click", (e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    logout();
+                });
+                jumpTop = document.getElementById("jump-top");
+                jumpBottom = document.getElementById("jump-bottom");
+                jumpTop.addEventListener("click", () => {
+                    container.scrollTop = 0;
+                    jumpTop.classList.remove("show");
+                    jumpBottom.classList.remove("show");
+                });
+                jumpBottom.addEventListener("click", () => {
+                    container.scrollTop = container.scrollHeight;
+                    jumpTop.classList.remove("show");
+                    jumpBottom.classList.remove("show");
+                });
+                container.addEventListener("scroll", () => {
+                    updateJumpBtns();
+                    showDateLabels();
+                });
+                const footerInput = document.getElementById("footer-input");
+                bindKeyboard();
+                bindLongPress(container, (e) => {
+                    const bubble = e.target.closest(".bubble");
+                    return bubbleMessages.has(bubble) ? bubble : null;
+                }, openMessageMenu);
+                bindLongPress(document.getElementById("announce-list"), (e) => e.target.closest(".announce-message"), openAnnounceMenu);
+                // 削除の選択中は、タップで選択を切り替える
+                container.addEventListener("click", (e) => {
+                    if (!isSelectMode()) return;
+                    e.preventDefault();
+                    e.stopPropagation();
+                    toggleSelected(e.target.closest(".message-row"));
+                }, true);
+                window.visualViewport?.addEventListener("resize", () => {
+                    positionMessageMenu();
+                    updateContainerPadding();
+                });
+                // 変換中のEnterなど keydown で拾えない改行も、改行せずに送信する
+                footerInput.addEventListener("beforeinput", (e) => {
+                    if (e.inputType === "insertLineBreak" && !e.isComposing) {
+                        e.preventDefault();
+                        sendMessage();
+                    }
+                });
+                footerInput.addEventListener("input", updateSendBtn);
+                // 矢印で開いた後の再タップでは focus が発生しないため、click でもたたむ
+                footerInput.addEventListener("focus", () => setFooterCollapsed(true));
+                footerInput.addEventListener("click", () => setFooterCollapsed(true));
+                footerInput.addEventListener("blur", () => setFooterCollapsed(false));
+                const footerExpand = document.getElementById("footer-expand");
+                // タップ時に入力欄のフォーカス（キーボード）を維持する
+                footerExpand.addEventListener("mousedown", (e) => e.preventDefault());
+                footerExpand.addEventListener("click", () => setFooterCollapsed(false));
+                const footerSend = document.getElementById("footer-send");
+                // タップ時に入力欄のフォーカス（キーボード）を維持する
+                footerSend.addEventListener("mousedown", (e) => e.preventDefault());
+                footerSend.addEventListener("click", sendMessage);
+                footerInput.addEventListener("keydown", (e) => {
+                    // IMEの変換確定のEnterでは送信しない
+                    if (e.key === "Enter" && !e.isComposing) {
+                        e.preventDefault();
+                        sendMessage();
+                    }
+                });
+                window.addEventListener("resize", updateContainerPadding);
+            }
+        }
+
+        // キーボードを除いた「実際に見えている範囲」に画面を合わせる
+        function bindKeyboard() {
+            const vv = window.visualViewport;
+            if (!vv) return;
+            const screenEl = document.getElementById("chat-screen");
+
+            function fitToViewport() {
+                // ピンチズーム中は対象外
+                if (vv.scale > 1.01) return;
+                // body は 100dvh なので、キーボードが開いても高さが変わらない
+                const isOpen = document.body.offsetHeight - vv.height > 120;
+                const scrollTop = container.scrollTop;
+                const height = container.clientHeight;
+                // 戻るボタンなどでキーボードだけ閉じると、フォーカスが残り blur が発生しない
+                if (!isOpen && screenEl.classList.contains("keyboard-open")) setFooterCollapsed(false);
+                screenEl.classList.toggle("keyboard-open", isOpen);
+                screenEl.style.height = isOpen ? `${vv.height}px` : "";
+                screenEl.style.top = isOpen ? `${vv.offsetTop}px` : "";
+                // 縮んだ分だけスクロールし、メッセージも下端と一緒に動かす
+                const diff = height - container.clientHeight;
+                if (diff !== 0) container.scrollTop = scrollTop + diff;
+                updateJumpBtns();
+            }
+
+            vv.addEventListener("resize", fitToViewport);
+            vv.addEventListener("scroll", fitToViewport);
+        }
+
+        function formatNow() {
+            const now = new Date();
+            return `${now.getMonth() + 1}/${now.getDate()} ${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
+        }
+
+        function setFooterCollapsed(collapsed) {
+            document.querySelector(".chat-footer").classList.toggle("collapsed", collapsed);
+        }
+
+        function updateSendBtn() {
+            const hasText = document.getElementById("footer-input").value.trim() !== "";
+            document.querySelector(".chat-footer").classList.toggle("has-text", hasText);
+        }
+
+        // LINEと同じく最新のメッセージから表示する（画像の読み込みで高さが変わるため完了後にも実行）
+        async function scrollToLatest() {
+            container.scrollTop = container.scrollHeight;
+            const images = [...container.querySelectorAll(".chat-image")];
+            await Promise.all(images.map(img => img.decode().catch(() => {})));
+            container.scrollTop = container.scrollHeight;
+            updateJumpBtns();
+        }
+
+        function sendMessage() {
+            const input = document.getElementById("footer-input");
+            // 貼り付けで入った改行は空白にする
+            const text = input.value.replace(/\s*\n\s*/g, " ").trim();
+            if (!text) return;
+            data.messages.push({
+                sender: getCurrentUser(),
+                type: "text",
+                text: text,
+                time: formatNow(),
+                read: false,
+                // ブロックされている間に送ったメッセージには、解除後も既読を付けない
+                sentWhileBlocked: blockedUsers.has(getCurrentUser()),
+                replyTo: replyTarget
+            });
+            cancelReply();
+            searchKeyword = "";
+            const searchInput = document.getElementById("search-input");
+            if (searchInput) {
+                searchInput.value = "";
+                const searchClear = document.getElementById("search-clear");
+                if (searchClear) searchClear.style.display = "none";
+            }
+            renderChatData();
+            container.scrollTop = container.scrollHeight;
+            updateJumpBtns();
+            input.value = "";
+            updateSendBtn();
+            input.focus();
+        }
+
+        function getCurrentUser() {
+            return isSwitched ? "user2" : "user1";
+        }
+        function getPartner() {
+            return isSwitched ? "user1" : "user2";
+        }
+
+        // 今の視点で表示するメッセージ
+        function getVisibleMessages() {
+            const me = getCurrentUser();
+            return data.messages.filter(msg => {
+                // 自分が削除したもの
+                if (msg.deletedBy?.includes(me)) return false;
+                // ブロック中に送られたメッセージは、ブロックした側には表示しない（解除後も同じ）
+                return !msg.sentWhileBlocked || msg.sender === me;
+            });
+        }
+
+        // ヘッダーとアナウンスに隠れない位置からメッセージを始める
+        function updateContainerPadding() {
+            const announce = document.getElementById("announce");
+            const top = document.querySelector(".chat-header").offsetHeight;
+            announce.style.top = `${top + 4}px`;
+            // 画面が低いときは一覧の中でスクロールする（下の操作行の49pxを残す）
+            document.getElementById("announce-list").style.maxHeight = `${Math.max(container.clientHeight - top - 49 - 8, 61)}px`;
+            const isBannerShown = announce.offsetHeight > 0 && !announce.classList.contains("minimized");
+            const padding = top + (isBannerShown ? 54 : 0);
+            const diff = padding - (parseFloat(container.style.paddingTop) || padding);
+            const scrollTop = container.scrollTop;
+            container.style.paddingTop = `${padding}px`;
+            if (diff !== 0 && scrollTop > 0) container.scrollTop = scrollTop + diff;
+        }
+
+        // 折り返しや行数が変わっても、基準のメッセージが同じ高さに見えるようにする
+        function keepPosition(msg, change) {
+            const before = messageRows.get(msg)?.getBoundingClientRect().top;
+            change();
+            const row = messageRows.get(msg);
+            if (before !== undefined && row?.isConnected) {
+                container.scrollTop += row.getBoundingClientRect().top - before;
+            }
+            updateJumpBtns();
+        }
+
+        // 画面の一番上に見えているメッセージ（excludedは除く）
+        function getTopMessage(excluded = new Set()) {
+            const top = container.getBoundingClientRect().top + parseFloat(container.style.paddingTop);
+            const rows = [...container.querySelectorAll(".message-row")].filter(row => !excluded.has(rowMessages.get(row)));
+            return rowMessages.get(rows.find(row => row.getBoundingClientRect().bottom > top) ?? rows.at(-1));
+        }
+
+        // ---- 削除するメッセージの選択 ----
+        const selectedMessages = new Set();
+
+        function isSelectMode() {
+            return document.getElementById("chat-screen").classList.contains("select-mode");
+        }
+
+        // 長押しメニューの履歴を、選択画面の履歴に置き換える
+        function enterSelectMode(msg) {
+            document.activeElement?.blur();
+            selectedMessages.clear();
+            keepPosition(msg, () => document.getElementById("chat-screen").classList.add("select-mode"));
+            toggleSelected(messageRows.get(msg));
+            history.replaceState({ view: "select" }, "", "#select");
+        }
+
+        function hideSelectMode() {
+            if (!isSelectMode()) return;
+            keepPosition(getTopMessage(), () => document.getElementById("chat-screen").classList.remove("select-mode"));
+            document.getElementById("delete-confirm").classList.remove("open");
+            container.querySelectorAll(".message-row.selected").forEach(row => row.classList.remove("selected"));
+            selectedMessages.clear();
+        }
+
+        function toggleSelected(row) {
+            const msg = rowMessages.get(row);
+            if (!msg) return;
+            if (!selectedMessages.delete(msg)) selectedMessages.add(msg);
+            row.classList.toggle("selected", selectedMessages.has(msg));
+            const btn = document.getElementById("delete-btn");
+            btn.disabled = selectedMessages.size === 0;
+            btn.textContent = selectedMessages.size ? `削除 (${selectedMessages.size})` : "削除";
+        }
+
+        function openDeleteConfirm() {
+            document.getElementById("delete-confirm").classList.add("open");
+            history.pushState({ view: "delete-confirm" }, "", "#delete-confirm");
+        }
+
+        function closeDeleteConfirm() {
+            document.getElementById("delete-confirm").classList.remove("open");
+            if (history.state?.view === "delete-confirm") history.back();
+        }
+
+        // 自分の視点でだけメッセージを消す（相手の視点には残る）
+        function deleteSelected() {
+            const me = getCurrentUser();
+            selectedMessages.forEach(msg => {
+                msg.deletedBy = [...(msg.deletedBy ?? []), me];
+            });
+            if (selectedMessages.has(replyTarget)) cancelReply();
+            keepPosition(getTopMessage(selectedMessages), () => {
+                hideSelectMode();
+                renderChatData();
+            });
+            // 選択画面・確認画面の2画面分の履歴を戻す
+            if (history.state?.view === "delete-confirm") history.go(-2);
+        }
+
+        // ---- リプライ ----
+        let replyTarget = null;
+
+        // 入力欄の上の表示を切り替え、見えているメッセージの位置を保つ
+        function setReplyTarget(msg) {
+            const scrollTop = container.scrollTop;
+            const height = container.clientHeight;
+            replyTarget = msg;
+            document.getElementById("chat-screen").classList.toggle("replying", !!msg);
+            container.scrollTop = scrollTop + height - container.clientHeight;
+        }
+
+        function startReply(msg) {
+            const user = data.users[msg.sender];
+            document.getElementById("reply-icon").src = user.icon;
+            document.getElementById("reply-name").textContent = user.name;
+            document.getElementById("reply-text").textContent = msg.text;
+            setReplyTarget(msg);
+            document.getElementById("footer-input").focus();
+        }
+
+        function cancelReply() {
+            if (replyTarget) setReplyTarget(null);
+        }
+
+        // 吹き出しの中の引用部分
+        function createQuote(target) {
+            const user = data.users[target.sender];
+            const quote = createDiv("quote");
+            const icon = document.createElement("img");
+            icon.src = user.icon;
+            icon.alt = "";
+            const body = document.createElement("div");
+            // ブロック中に送られた内容は、引用でもブロックした側には見せない
+            const isHidden = target.sentWhileBlocked && target.sender !== getCurrentUser();
+            body.append(
+                createDiv("quote-name", user.name),
+                createDiv("quote-text", isHidden ? "メッセージを表示できません" : target.text)
+            );
+            quote.append(icon, body);
+            quote.addEventListener("click", () => scrollToMessage(target));
+            return quote;
+        }
+
+        // ---- アナウンス ----
+        const MAX_ANNOUNCEMENTS = 5;
+        let isAnnounceExpanded = false;
+        // 長押ししたアナウンス
+        let selectedAnnouncement = null;
+        // アナウンスを最小化している人
+        const announceMinimizedBy = new Set();
+
+        // userIdの視点で登録中のアナウンス（新しい順）
+        function getRegisteredAnnouncements(userId) {
+            return data.messages.filter(msg =>
+                msg.type === "announce" &&
+                !msg.releasedFor.has(userId) &&
+                (!msg.sentWhileBlocked || msg.sender === userId)
+            ).reverse();
+        }
+
+        // 今の視点で上部に表示するアナウンス（新しい順）
+        function getAnnouncements() {
+            const me = getCurrentUser();
+            const visible = getVisibleMessages();
+            return getRegisteredAnnouncements(me).filter(msg =>
+                !msg.dismissedBy.has(me) && visible.includes(msg.target)
+            );
+        }
+
+        function announceMessage(msg) {
+            const announcement = {
+                sender: getCurrentUser(),
+                type: "announce",
+                target: msg,
+                time: formatNow(),
+                read: false,
+                sentWhileBlocked: blockedUsers.has(getCurrentUser()),
+                // 「今後は表示しない」にした人
+                dismissedBy: new Set(),
+                // 解除された、または上限を超えて外れた視点
+                releasedFor: new Set()
+            };
+            data.messages.push(announcement);
+            Object.keys(data.users).forEach(userId => {
+                const registered = getRegisteredAnnouncements(userId);
+                registered.slice(MAX_ANNOUNCEMENTS).forEach(old => old.releasedFor.add(userId));
+                // 新しいアナウンスが届いた人には、最小化をやめて表示する
+                if (registered.includes(announcement)) announceMinimizedBy.delete(userId);
+            });
+            isAnnounceExpanded = false;
+            const scrollTop = container.scrollTop;
+            const isAtBottom = container.scrollHeight - scrollTop - container.clientHeight < 40;
+            renderChatData();
+            container.scrollTop = isAtBottom ? container.scrollHeight : scrollTop;
+            updateJumpBtns();
+        }
+
+        function createAnnounceItem(announcement) {
+            const item = document.createElement("button");
+            item.className = "announce-message";
+            const body = document.createElement("span");
+            body.className = "announce-body";
+            const text = document.createElement("span");
+            text.className = "announce-text";
+            text.textContent = announcement.target.text;
+            const by = document.createElement("span");
+            by.className = "announce-by";
+            by.textContent = data.users[announcement.sender].name;
+            body.append(text, by);
+            item.append(createIcon("announce"), body);
+            item.addEventListener("click", () => {
+                setAnnounceExpanded(false);
+                scrollToMessage(announcement.target);
+            });
+            announceItems.set(item, announcement);
+            return item;
+        }
+
+        // 一覧の行とアナウンスの対応（長押しに使う）
+        const announceItems = new WeakMap();
+
+        function renderAnnouncement() {
+            const announcements = getAnnouncements();
+            const isShown = announcements.length > 0;
+            const isMinimized = announceMinimizedBy.has(getCurrentUser());
+            if (!isShown) isAnnounceExpanded = false;
+            const el = document.getElementById("announce");
+            el.classList.toggle("show", isShown);
+            el.classList.toggle("minimized", isMinimized);
+            el.classList.toggle("expanded", isAnnounceExpanded && !isMinimized);
+            document.getElementById("chat-screen").classList.toggle("announced", isShown);
+            document.getElementById("announce-list").replaceChildren(...announcements.map(createAnnounceItem));
+            updateContainerPadding();
+        }
+
+        function setAnnounceExpanded(isExpanded) {
+            isAnnounceExpanded = isExpanded;
+            renderAnnouncement();
+        }
+
+        function openAnnounceMenu(item) {
+            if (selectedAnnouncement) return;
+            selectedAnnouncement = announceItems.get(item);
+            document.getElementById("announce-menu").classList.add("open");
+            history.pushState({ view: "announce-menu" }, "", "#announce-menu");
+        }
+
+        function hideAnnounceMenu() {
+            selectedAnnouncement = null;
+            document.getElementById("announce-menu").classList.remove("open");
+        }
+
+        function closeAnnounceMenu() {
+            hideAnnounceMenu();
+            if (history.state?.view === "announce-menu") history.back();
+        }
+
+        // 「（名前）がアナウンスしました」の行
+        function createAnnounceRow(msg) {
+            const row = createDiv("message-row system");
+            const label = createDiv("system-label", `${data.users[msg.sender].name}が`);
+            const link = document.createElement("span");
+            link.textContent = "アナウンスしました";
+            label.appendChild(link);
+            // 上部のアナウンスの一覧を開く（最小化中なら元に戻して開く）
+            label.addEventListener("click", () => {
+                announceMinimizedBy.delete(getCurrentUser());
+                setAnnounceExpanded(true);
+            });
+            row.appendChild(label);
+            return row;
+        }
+
+        // メッセージを左右に揺らす
+        function shakeMessage(row, delay) {
+            const el = row.querySelector(".bubble, .chat-image");
+            if (!el) return;
+            el.getAnimations().forEach(animation => animation.cancel());
+            el.animate(
+                { transform: [0, -7, 7, -6, 6, -3, 3, 0].map(x => `translateX(${x}px)`) },
+                { duration: 600, delay, easing: "ease-in-out" }
+            );
+        }
+
+        // メッセージを画面の中央に表示して揺らす
+        function scrollToMessage(msg, shakeDelay = 0) {
+            const row = messageRows.get(msg);
+            if (!row?.isConnected) return;
+            const rowRect = row.getBoundingClientRect();
+            const rect = container.getBoundingClientRect();
+            container.scrollTop += rowRect.top + rowRect.height / 2 - (rect.top + rect.height / 2);
+            updateJumpBtns();
+            shakeMessage(row, shakeDelay);
+        }
+
+        const WEEKDAYS = ["日", "月", "火", "水", "木", "金", "土"];
+
+        function parseTime(t) {
+            const m = t.match(/^(\d{1,2})\/(\d{1,2})\s+(\d{1,2}):(\d{2})$/);
+            if (!m) return null;
+            return {
+                month: parseInt(m[1], 10),
+                day: parseInt(m[2], 10),
+                hour: parseInt(m[3], 10),
+                minute: parseInt(m[4], 10)
+            };
+        }
+
+        function dateKeyOf(pt) { return `${pt.month}/${pt.day}`; }
+
+        function dateLabelOf(pt) {
+            const now = new Date();
+            const d = new Date(now.getFullYear(), pt.month - 1, pt.day);
+            const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+            const diffDays = Math.round((today - d) / 86400000);
+            if (diffDays === 0) return "今日";
+            if (diffDays === 1) return "昨日";
+            return `${pt.month}月${pt.day}日(${WEEKDAYS[d.getDay()]})`;
+        }
+
+        function timeLabelOf(pt) {
+            return `${pt.hour}:${String(pt.minute).padStart(2, "0")}`;
+        }
+
+        // メッセージと画面上の行の対応（リンク一覧からの移動に使う）
+        const messageRows = new WeakMap();
+        const rowMessages = new WeakMap();
+        const messageImages = new WeakMap();
+
+        function renderChatData() {
+            const container = document.getElementById("chat-container");
+            const headerName = document.getElementById("header-name");
+            container.innerHTML = "";
+
+            const partner = getPartner();
+            headerName.textContent = data.users[partner].name;
+            updateBlockedView();
+
+            let prevKey = null;
+
+            const keyword = searchKeyword.toLowerCase();
+            const filtered = getVisibleMessages().filter(msg => {
+                if (!parseTime(msg.time)) return false;
+                if (!keyword) return true;
+                if (msg.type === "text") return msg.text.toLowerCase().includes(keyword);
+                return false;
+            });
+
+            // 同じ送信者・同じ時刻の連続メッセージは1つのグループとして表示する
+            const isSameGroup = (a, b) => !!a && !!b && a.type !== "announce" && b.type !== "announce" && a.sender === b.sender && a.time === b.time;
+            let section = null;
+
+            filtered.forEach((msg, index) => {
+                const isGroupStart = !isSameGroup(filtered[index - 1], msg);
+                const pt = parseTime(msg.time);
+
+                const key = dateKeyOf(pt);
+                if (key !== prevKey) {
+                    section = document.createElement("div");
+                    section.className = "day-section";
+                    container.appendChild(section);
+                    const div = document.createElement("div");
+                    div.className = "date-label";
+                    div.textContent = dateLabelOf(pt);
+                    section.appendChild(div);
+                    prevKey = key;
+                }
+
+                if (msg.type === "announce") {
+                    const row = createAnnounceRow(msg);
+                    messageRows.set(msg, row);
+                    rowMessages.set(row, msg);
+                    section.appendChild(row);
+                    return;
+                }
+
+                const isMine = msg.sender === getCurrentUser();
+                const row = document.createElement("div");
+                messageRows.set(msg, row);
+                rowMessages.set(row, msg);
+                row.className = `message-row ${isMine ? "mine" : "partner"}${isGroupStart ? " group-start" : ""}`;
+
+                if (!isMine && isGroupStart) {
+                    const avatar = document.createElement("img");
+                    avatar.className = "avatar";
+                    avatar.src = data.users[msg.sender].icon;
+                    avatar.alt = data.users[msg.sender].name;
+                    avatar.style.cursor = "pointer";
+                    avatar.dataset.userId = msg.sender;
+                    avatar.addEventListener("click", () => openProfile(msg.sender));
+                    row.appendChild(avatar);
+                } else if (!isMine) {
+                    const spacer = document.createElement("div");
+                    spacer.className = "avatar-spacer";
+                    row.appendChild(spacer);
+                }
+
+                const bubble = document.createElement("div");
+                bubble.className = "bubble";
+
+                if (msg.type === "text") {
+                    if (msg.replyTo) {
+                        bubble.classList.add("has-quote");
+                        bubble.appendChild(createQuote(msg.replyTo));
+                    }
+                    const lines = msg.text.split("\n");
+                    lines.forEach((line, i) => {
+                        if (i > 0) bubble.appendChild(document.createElement("br"));
+                        const urlRegex = /(https?:\/\/[^\s]+)/g;
+                        let lastIndex = 0;
+                        let match;
+                        while ((match = urlRegex.exec(line)) !== null) {
+                            if (match.index > lastIndex) {
+                                bubble.appendChild(document.createTextNode(line.slice(lastIndex, match.index)));
+                            }
+                            const a = document.createElement("a");
+                            a.href = match[1];
+                            a.textContent = match[1];
+                            a.target = "_blank";
+                            a.rel = "noopener noreferrer";
+                            bubble.appendChild(a);
+                            lastIndex = urlRegex.lastIndex;
+                        }
+                        if (lastIndex < line.length) {
+                            bubble.appendChild(document.createTextNode(line.slice(lastIndex)));
+                        }
+                    });
+                    bubbleMessages.set(bubble, msg);
+                    row.appendChild(bubble);
+                } else if (msg.type === "image") {
+                    // 作り直すと読み込みが終わるまで高さが0になり位置がずれるため、同じ要素を使い回す
+                    let img = messageImages.get(msg);
+                    if (!img) {
+                        img = document.createElement("img");
+                        img.src = msg.imageUrl ?? msg.data;
+                        img.className = "chat-image";
+                        img.alt = "画像";
+                        img.addEventListener("click", () => openImageModal(img.src));
+                        messageImages.set(msg, img);
+                    }
+                    row.appendChild(img);
+                } else if (msg.type === "call") {
+                    fillCallBubble(bubble, msg, isMine);
+                    row.appendChild(bubble);
+                }
+
+                const timeWrapper = document.createElement("div");
+                timeWrapper.className = "time-wrapper";
+
+                // 通話の履歴には既読を付けない
+                if (msg.read && isMine && msg.type !== "call") {
+                    const read = document.createElement("span");
+                    read.className = "read";
+                    read.textContent = "既読";
+                    timeWrapper.appendChild(read);
+                }
+
+                const time = document.createElement("span");
+                time.className = "time";
+                time.textContent = timeLabelOf(pt);
+                timeWrapper.appendChild(time);
+
+                row.appendChild(timeWrapper);
+                section.appendChild(row);
+            });
+            renderAnnouncement();
+            showDateLabels();
+        }
+
+        // 通知オフ・ブロック中の相手（表示だけの機能で、ログアウトや再読み込みで元に戻る）
+        const mutedUsers = new Set();
+        const blockedUsers = new Set();
+        const noticeTimers = {};
+
+        function setMenuAction(id, icon, label) {
+            const btn = document.getElementById(id);
+            btn.querySelector("use").setAttribute("href", `#i-${icon}`);
+            btn.querySelector("span").textContent = label;
+        }
+
+        function updateMenuActions() {
+            const isMuted = mutedUsers.has(getPartner());
+            const isBlocked = blockedUsers.has(getPartner());
+            document.getElementById("menu-muted").classList.toggle("show", isMuted);
+            setMenuAction("menu-notify", isMuted ? "speaker-off" : "speaker", isMuted ? "通知オン" : "通知オフ");
+            setMenuAction("menu-block", isBlocked ? "unblock" : "block", isBlocked ? "ブロック解除" : "ブロック");
+            document.getElementById("menu-notify").disabled = isBlocked;
+            document.getElementById("menu-invite").disabled = isBlocked;
+            updateBlockedView();
+        }
+
+        function updateBlockedView() {
+            const isBlocked = blockedUsers.has(getPartner());
+            document.getElementById("chat-screen").classList.toggle("blocked", isBlocked);
+            if (isBlocked) cancelReply();
+            // ブロック中は送信できないため、リプライとアナウンスも使えない
+            ["reply", "announce"].forEach(action => {
+                document.querySelector(`.message-menu-grid [data-action="${action}"]`).disabled = isBlocked;
+            });
+        }
+
+        function showNotice(id, duration) {
+            hideNotices();
+            document.getElementById(id).classList.add("show");
+            noticeTimers[id] = setTimeout(hideNotices, duration);
+        }
+
+        function hideNotices() {
+            ["menu-toast", "menu-snackbar", "copy-toast"].forEach(id => {
+                clearTimeout(noticeTimers[id]);
+                document.getElementById(id).classList.remove("show");
+            });
+        }
+
+        function toggleMute() {
+            const partner = getPartner();
+            const isMuted = !mutedUsers.delete(partner);
+            if (isMuted) mutedUsers.add(partner);
+            updateMenuActions();
+            document.getElementById("menu-toast").textContent = `通知が${isMuted ? "オフ" : "オン"}になりました`;
+            showNotice("menu-toast", 2000);
+        }
+
+        function toggleBlock() {
+            const partner = getPartner();
+            const isBlocked = !blockedUsers.delete(partner);
+            if (isBlocked) blockedUsers.add(partner);
+            updateMenuActions();
+            document.getElementById("menu-snackbar-text").textContent = isBlocked
+                ? `${data.users[partner].name}をブロックしました。`
+                : "ブロックを解除しました";
+            document.getElementById("menu-snackbar-btn").style.display = isBlocked ? "" : "none";
+            showNotice("menu-snackbar", 4000);
+        }
+
+        function openMenu() {
+            updateMenuActions();
+            document.getElementById("menu-name").textContent = data.users[getPartner()].name;
+            const photos = document.getElementById("menu-photos");
+            photos.innerHTML = "";
+            // 新しい順に4枚まで表示する
+            getVisibleMessages().filter(msg => msg.type === "image").slice(-4).reverse().forEach(msg => {
+                const img = document.createElement("img");
+                img.src = msg.imageUrl ?? msg.data;
+                img.alt = "画像";
+                photos.appendChild(img);
+            });
+            document.getElementById("menu-screen").classList.add("open");
+            history.pushState({ view: "menu" }, "", "#menu");
+        }
+
+        function closeMenu() {
+            document.getElementById("menu-screen").classList.remove("open");
+            hideNotices();
+            if (history.state?.view === "menu") history.back();
+        }
+
+        function openMedia(tab) {
+            document.getElementById("media-name").textContent = data.users[getPartner()].name;
+            showMediaTab(tab);
+            document.getElementById("media-screen").classList.add("open");
+            history.pushState({ view: "media" }, "", "#media");
+        }
+
+        function closeMedia() {
+            document.getElementById("media-screen").classList.remove("open");
+            if (history.state?.view === "media") history.back();
+        }
+
+        const LONG_PRESS_MS = 500;
+        // 吹き出しとメッセージの対応（テキストのみ）
+        const bubbleMessages = new WeakMap();
+        let selectedBubble = null;
+
+        // rootの中でfindTargetが返す要素の長押しを検出する
+        function bindLongPress(root, findTarget, onLongPress) {
+            let timer = null;
+            let start = null;
+            let isLongPressed = false;
+            const cancel = () => clearTimeout(timer);
+
+            root.addEventListener("pointerdown", (e) => {
+                cancel();
+                isLongPressed = false;
+                start = { x: e.clientX, y: e.clientY, type: e.pointerType };
+                const target = findTarget(e);
+                if (!target || !e.isPrimary || e.button !== 0) return;
+                timer = setTimeout(() => {
+                    isLongPressed = true;
+                    onLongPress(target);
+                }, LONG_PRESS_MS);
+            });
+            root.addEventListener("pointermove", (e) => {
+                // 指が動いたらスクロールや文字選択とみなす
+                if (start && Math.hypot(e.clientX - start.x, e.clientY - start.y) > 10) cancel();
+            });
+            ["pointerup", "pointercancel", "scroll"].forEach(type => root.addEventListener(type, cancel));
+            window.addEventListener("pointerup", cancel);
+            // スマホではブラウザ標準の長押しメニューの代わりに表示する（PCの右クリックはそのまま）
+            root.addEventListener("contextmenu", (e) => {
+                const target = findTarget(e);
+                if (!target || start?.type === "mouse") return;
+                e.preventDefault();
+                cancel();
+                isLongPressed = true;
+                onLongPress(target);
+            });
+            // 長押しの後に指を離しても、リンクなどを開かない
+            root.addEventListener("click", (e) => {
+                if (!isLongPressed) return;
+                isLongPressed = false;
+                e.preventDefault();
+                e.stopImmediatePropagation();
+            }, true);
+        }
+
+        function openMessageMenu(bubble) {
+            if (selectedBubble || isSelectMode()) return;
+            selectedBubble = bubble;
+            window.getSelection()?.removeAllRanges();
+            bubble.classList.add("pressed");
+            document.getElementById("message-menu").classList.add("open");
+            positionMessageMenu();
+            history.pushState({ view: "message-menu" }, "", "#message-menu");
+        }
+
+        function hideMessageMenu() {
+            selectedBubble?.classList.remove("pressed");
+            selectedBubble = null;
+            document.getElementById("message-menu").classList.remove("open");
+        }
+
+        function closeMessageMenu() {
+            hideMessageMenu();
+            if (history.state?.view === "message-menu") history.back();
+        }
+
+        // 吹き出しの下に表示し、入りきらなければ上に表示する
+        function positionMessageMenu() {
+            if (!selectedBubble) return;
+            const box = document.getElementById("message-menu-box");
+            const base = document.getElementById("message-menu").getBoundingClientRect();
+            const rect = selectedBubble.getBoundingClientRect();
+            const top = document.querySelector(".chat-header").getBoundingClientRect().bottom;
+            const bottom = container.getBoundingClientRect().bottom;
+            const width = box.offsetWidth;
+            const height = box.offsetHeight;
+            const gap = 7;
+            const edge = 4;
+
+            const fitsBelow = rect.bottom + gap + height + edge <= bottom;
+            const fitsAbove = rect.top - gap - height - edge >= top;
+            let y = rect.bottom + gap;
+            if (!fitsBelow) y = fitsAbove ? rect.top - gap - height : bottom - edge - height;
+            box.classList.toggle("above", !fitsBelow && fitsAbove);
+            // 長文で上下どちらにも入らないときは、吹き出しに重ねて表示する
+            box.classList.toggle("overlap", !fitsBelow && !fitsAbove);
+
+            const isMine = selectedBubble.closest(".message-row").classList.contains("mine");
+            const x = isMine ? base.width - width - edge : edge;
+            box.style.left = `${x}px`;
+            box.style.top = `${y - base.top}px`;
+            const center = rect.left + rect.width / 2 - base.left - x;
+            document.getElementById("message-menu-arrow").style.left = `${Math.min(Math.max(center, 14), width - 14)}px`;
+        }
+
+        // 「…」を押したリンク
+        let selectedLink = null;
+
+        function openLinkMenu(url, msg) {
+            selectedLink = { url, msg };
+            document.getElementById("link-menu").classList.add("open");
+            history.pushState({ view: "link-menu" }, "", "#link-menu");
+        }
+
+        function closeLinkMenu() {
+            document.getElementById("link-menu").classList.remove("open");
+            if (history.state?.view === "link-menu") history.back();
+        }
+
+        // 成功したことはOSが表示するため、失敗したときだけ知らせる
+        async function copyText(text) {
+            try {
+                await navigator.clipboard.writeText(text);
+            } catch (e) {
+                showNotice("copy-toast", 2000);
+            }
+        }
+
+        function copyLink() {
+            copyText(selectedLink.url);
+            closeLinkMenu();
+        }
+
+        // 開いている画面をすべて閉じ、リンクを含むメッセージを画面の中央に表示する
+        function jumpToMessage() {
+            hideNotices();
+            ["link-menu", "media-screen", "menu-screen"].forEach(id => {
+                document.getElementById(id).classList.remove("open");
+            });
+            // メニュー・リンク一覧・「…」メニューの3画面分の履歴を戻す
+            if (history.state?.view === "link-menu") history.go(-3);
+            // メニュー画面が横へ閉じ終わる頃に揺らす
+            scrollToMessage(selectedLink.msg, 250);
+        }
+
+        // データに年がないため、未来の日付になる場合は前年とみなす
+        function yearOf(pt) {
+            const now = new Date();
+            const year = now.getFullYear();
+            return new Date(year, pt.month - 1, pt.day) > now ? year - 1 : year;
+        }
+
+        function createDiv(className, text) {
+            const div = document.createElement("div");
+            div.className = className;
+            if (text) div.textContent = text;
+            return div;
+        }
+
+        function createIcon(name) {
+            const ns = "http://www.w3.org/2000/svg";
+            const svg = document.createElementNS(ns, "svg");
+            svg.setAttribute("class", "icon");
+            svg.setAttribute("aria-hidden", "true");
+            const use = document.createElementNS(ns, "use");
+            use.setAttribute("href", `#i-${name}`);
+            svg.appendChild(use);
+            return svg;
+        }
+
+        function showMediaTab(tab) {
+            document.querySelectorAll(".media-tab").forEach(btn => {
+                btn.classList.toggle("active", btn.dataset.tab === tab);
+            });
+            const isPhoto = tab === "photo";
+            document.getElementById("media-screen").scrollTop = 0;
+            const body = document.getElementById("media-body");
+            body.innerHTML = "";
+
+            let prevMonth = null;
+            // 月が変わったら見出しを追加する
+            function addMonth(pt) {
+                const month = `${yearOf(pt)}年${pt.month}月`;
+                if (month === prevMonth) return false;
+                body.appendChild(createDiv("media-month", month));
+                prevMonth = month;
+                return true;
+            }
+
+            const messages = getVisibleMessages().filter(msg => parseTime(msg.time));
+            if (isPhoto) {
+                let grid = null;
+                messages.filter(msg => msg.type === "image").forEach(msg => {
+                    if (addMonth(parseTime(msg.time))) {
+                        grid = createDiv("media-grid");
+                        body.appendChild(grid);
+                    }
+                    const img = document.createElement("img");
+                    img.src = msg.imageUrl ?? msg.data;
+                    img.alt = "画像";
+                    img.addEventListener("click", () => openImageModal(img.src));
+                    grid.appendChild(img);
+                });
+            } else if (tab === "link") {
+                // リンクは新しい順に表示する
+                messages.filter(msg => msg.type === "text").reverse().forEach(msg => {
+                    const pt = parseTime(msg.time);
+                    (msg.text.match(/https?:\/\/[^\s]+/g) ?? []).forEach(url => {
+                        if (!URL.canParse(url)) return;
+                        addMonth(pt);
+                        const row = createDiv("media-link");
+                        const a = document.createElement("a");
+                        a.className = "media-link-main";
+                        a.href = url;
+                        a.target = "_blank";
+                        a.rel = "noopener noreferrer";
+                        const thumb = createDiv("media-link-thumb");
+                        thumb.appendChild(createIcon("image"));
+                        const text = createDiv("media-link-text");
+                        const date = [yearOf(pt), String(pt.month).padStart(2, "0"), String(pt.day).padStart(2, "0")].join(".");
+                        text.append(
+                            createDiv("media-link-title", url.replace(/^https?:\/\//, "")),
+                            createDiv("media-link-domain", new URL(url).hostname),
+                            createDiv("media-link-date", date)
+                        );
+                        a.append(thumb, text);
+                        const more = document.createElement("button");
+                        more.className = "media-more";
+                        more.title = "その他";
+                        more.appendChild(createIcon("more"));
+                        more.addEventListener("click", () => openLinkMenu(url, msg));
+                        row.append(a, more);
+                        body.appendChild(row);
+                    });
+                });
+            }
+
+            if (!body.hasChildNodes()) {
+                const label = { photo: "写真・動画", link: "リンク", file: "ファイル" }[tab];
+                const empty = createDiv("media-empty");
+                const title = document.createElement("strong");
+                title.textContent = `${label}はありません`;
+                empty.append(title, `トークルームで送信した${label}がここに表示されます。`);
+                body.appendChild(empty);
+            }
+        }
+
+        // ---- 通話 ----
+        const CALL_CONNECT_DELAY = 3000;
+        const CALL_TICK_MS = 150;
+        const CALL_BAR_COUNT = 10;
+        // 通話画面を開いている間だけ値が入る。connectedAt は相手につながった時刻（呼び出し中は null）
+        let currentCall = null;
+
+        function setCallMenuOpen(isOpen) {
+            document.querySelector(".chat-header").classList.toggle("call-menu-open", isOpen);
+        }
+
+        function formatDuration(seconds) {
+            const pad = n => String(n).padStart(2, "0");
+            const hours = Math.floor(seconds / 3600);
+            const minutes = Math.floor(seconds / 60) % 60;
+            return `${hours ? `${hours}:` : ""}${pad(minutes)}:${pad(seconds % 60)}`;
+        }
+
+        function getCallSeconds() {
+            return Math.floor((Date.now() - currentCall.connectedAt) / 1000);
+        }
+
+        // マイクとスピーカーの状態（表示だけの機能で、発信のたびに元に戻る）
+        let isCallMicOn = true;
+        let isCallSpeakerOn = false;
+
+        function setCallAction(id, icon, label) {
+            const btn = document.getElementById(id);
+            btn.querySelector("use").setAttribute("href", `#i-${icon}`);
+            btn.querySelector("span").innerText = label;
+        }
+
+        function updateCallActions() {
+            setCallAction("call-mic", isCallMicOn ? "call-mic" : "call-mic-off", isCallMicOn ? "マイクを\nオフ" : "マイクをオン");
+            setCallAction("call-speaker", isCallSpeakerOn ? "call-speaker-on" : "call-speaker", isCallSpeakerOn ? "スピーカーを\nオフ" : "スピーカーを\nオン");
+        }
+
+        function startCall() {
+            if (currentCall) return;
+            setCallMenuOpen(false);
+            document.activeElement?.blur();
+            const user = data.users[getPartner()];
+            document.getElementById("call-bg").src = user.icon;
+            document.getElementById("call-avatar").src = user.icon;
+            document.getElementById("call-avatar").alt = user.name;
+            document.getElementById("call-name").textContent = user.name;
+            const screenEl = document.getElementById("call-screen");
+            isCallMicOn = true;
+            isCallSpeakerOn = false;
+            updateCallActions();
+            screenEl.classList.remove("connected");
+            screenEl.classList.add("open");
+            currentCall = { connectedAt: null, connectTimer: setTimeout(connectCall, CALL_CONNECT_DELAY), tickTimer: null };
+            if (history.state?.view === "profile") {
+                // プロフィールから発信したときは履歴を置き換え、通話が終わったらトークに戻す
+                document.getElementById("profile-screen").classList.remove("open");
+                history.replaceState({ view: "call" }, "", "#call");
+            } else {
+                history.pushState({ view: "call" }, "", "#call");
+            }
+        }
+
+        function connectCall() {
+            currentCall.connectedAt = Date.now();
+            updateCall();
+            currentCall.tickTimer = setInterval(updateCall, CALL_TICK_MS);
+            document.getElementById("call-screen").classList.add("connected");
+        }
+
+        // 通話時間と音声のバーを更新する
+        function updateCall() {
+            document.getElementById("call-time").textContent = formatDuration(getCallSeconds());
+            [...document.getElementById("call-bars").children].forEach(bar => {
+                bar.style.transform = `scaleY(${0.2 + Math.random() * 0.8})`;
+            });
+        }
+
+        // ×ボタンとブラウザの「戻る」の両方から呼ばれる
+        function endCall() {
+            if (!currentCall) return;
+            clearTimeout(currentCall.connectTimer);
+            clearInterval(currentCall.tickTimer);
+            data.messages.push({
+                sender: getCurrentUser(),
+                type: "call",
+                // 通話の秒数。つながる前に切った場合は null
+                duration: currentCall.connectedAt === null ? null : getCallSeconds(),
+                time: formatNow(),
+                sentWhileBlocked: blockedUsers.has(getCurrentUser())
+            });
+            currentCall = null;
+            document.getElementById("call-screen").classList.remove("open");
+            renderChatData();
+            container.scrollTop = container.scrollHeight;
+            updateJumpBtns();
+            if (history.state?.view === "call") history.back();
+        }
+
+        function fillCallBubble(bubble, msg, isMine) {
+            const isConnected = msg.duration !== null;
+            const body = createDiv("call-body");
+            const unansweredTitle = isMine ? "キャンセル" : "不在着信";
+            body.appendChild(createDiv("call-title", isConnected ? "音声通話が終了しました" : unansweredTitle));
+            if (isConnected) body.appendChild(createDiv("call-duration", formatDuration(msg.duration)));
+            const icon = createDiv("call-icon");
+            icon.appendChild(createIcon("call"));
+            const main = createDiv("call-main");
+            main.append(icon, body);
+            bubble.classList.add("call-bubble");
+            bubble.appendChild(main);
+            bubble.addEventListener("click", () => openProfile(getPartner()));
+        }
+
+        // 音声のバーは左の青から右の緑へ色を変える
+        for (let i = 0; i < CALL_BAR_COUNT; i++) {
+            const bar = document.createElement("span");
+            const rate = i / (CALL_BAR_COUNT - 1);
+            const [r, g, b] = [[82, 168, 224], [30, 196, 130]].reduce((from, to) => from.map((v, j) => Math.round(v + (to[j] - v) * rate)));
+            bar.style.background = `rgb(${r}, ${g}, ${b})`;
+            document.getElementById("call-bars").appendChild(bar);
+        }
+
+        let currentProfileUserId = null;
+
+        function openProfile(userId) {
+            const user = data.users[userId];
+            if (!user) return;
+            currentProfileUserId = userId;
+            document.getElementById("profile-avatar").src = user.icon;
+            document.getElementById("profile-avatar").alt = user.name;
+            document.getElementById("profile-name").textContent = user.name;
+            // 誕生日が登録されていないデータでは表示しない
+            document.getElementById("profile-birthday").hidden = !user.birthday;
+            document.getElementById("profile-birthday-text").textContent = user.birthday ?? "";
+            document.getElementById("profile-screen").classList.add("open");
+            history.pushState({ view: "profile" }, "", "#profile");
+        }
+
+        function closeProfile() {
+            document.getElementById("profile-screen").classList.remove("open");
+            document.getElementById("image-modal").classList.remove("open");
+            if (history.state?.view === "profile") history.back();
+        }
+
+        function openImageModal(src) {
+            document.getElementById("modal-image").src = src;
+            document.getElementById("image-modal").classList.add("open");
+            history.pushState({ view: "modal" }, "", "#modal");
+        }
+
+        function closeImageModal() {
+            document.getElementById("image-modal").classList.remove("open");
+            if (history.state?.view === "modal") history.back();
+        }
+
+        document.getElementById("call-btn").addEventListener("click", () => {
+            setCallMenuOpen(!document.querySelector(".chat-header").classList.contains("call-menu-open"));
+        });
+        document.getElementById("call-start").addEventListener("click", startCall);
+        document.getElementById("call-end").addEventListener("click", endCall);
+        document.getElementById("call-mic").addEventListener("click", () => {
+            isCallMicOn = !isCallMicOn;
+            updateCallActions();
+        });
+        document.getElementById("call-speaker").addEventListener("click", () => {
+            isCallSpeakerOn = !isCallSpeakerOn;
+            updateCallActions();
+        });
+        // 通話メニューの外を押したら閉じる
+        document.addEventListener("pointerdown", (e) => {
+            if (!e.target.closest("#call-btn, #call-menu")) setCallMenuOpen(false);
+        }, true);
+        document.getElementById("menu-btn").addEventListener("click", openMenu);
+        document.getElementById("menu-back").addEventListener("click", closeMenu);
+        document.getElementById("menu-media").addEventListener("click", () => openMedia("photo"));
+        document.getElementById("menu-link").addEventListener("click", () => openMedia("link"));
+        document.getElementById("menu-file").addEventListener("click", () => openMedia("file"));
+        document.getElementById("message-menu").addEventListener("click", (e) => {
+            const action = e.target.closest("button")?.dataset.action;
+            const msg = bubbleMessages.get(selectedBubble);
+            if (action === "trash" && msg) {
+                hideMessageMenu();
+                enterSelectMode(msg);
+                return;
+            }
+            closeMessageMenu();
+            if (!msg) return;
+            if (action === "copy") copyText(msg.text);
+            if (action === "reply") startReply(msg);
+            if (action === "announce") announceMessage(msg);
+        });
+        document.getElementById("message-menu").addEventListener("contextmenu", (e) => e.preventDefault());
+        document.getElementById("select-back").addEventListener("click", () => {
+            hideSelectMode();
+            if (history.state?.view === "select") history.back();
+        });
+        document.getElementById("delete-btn").addEventListener("click", openDeleteConfirm);
+        document.getElementById("delete-ok").addEventListener("click", deleteSelected);
+        document.getElementById("delete-cancel").addEventListener("click", closeDeleteConfirm);
+        document.getElementById("delete-confirm").addEventListener("click", (e) => {
+            if (e.target === document.getElementById("delete-confirm")) closeDeleteConfirm();
+        });
+        document.getElementById("reply-cancel").addEventListener("click", cancelReply);
+        document.querySelectorAll(".announce-toggle").forEach(btn => {
+            btn.addEventListener("click", () => setAnnounceExpanded(!isAnnounceExpanded));
+        });
+        document.getElementById("announce-dismiss").addEventListener("click", () => {
+            // 一覧の下のボタンは、表示中のすべてが対象
+            getAnnouncements().forEach(announcement => announcement.dismissedBy.add(getCurrentUser()));
+            setAnnounceExpanded(false);
+        });
+        document.getElementById("announce-minimize").addEventListener("click", () => {
+            announceMinimizedBy.add(getCurrentUser());
+            setAnnounceExpanded(false);
+        });
+        document.getElementById("announce-mini").addEventListener("click", () => {
+            announceMinimizedBy.delete(getCurrentUser());
+            setAnnounceExpanded(false);
+        });
+        document.getElementById("announce-hide").addEventListener("click", () => {
+            selectedAnnouncement?.dismissedBy.add(getCurrentUser());
+            closeAnnounceMenu();
+            renderAnnouncement();
+        });
+        document.getElementById("announce-release").addEventListener("click", () => {
+            Object.keys(data.users).forEach(userId => selectedAnnouncement?.releasedFor.add(userId));
+            closeAnnounceMenu();
+            renderAnnouncement();
+        });
+        document.getElementById("announce-menu").addEventListener("click", (e) => {
+            if (e.target === document.getElementById("announce-menu")) closeAnnounceMenu();
+        });
+        document.getElementById("link-copy").addEventListener("click", copyLink);
+        document.getElementById("link-jump").addEventListener("click", jumpToMessage);
+        document.getElementById("link-menu").addEventListener("click", (e) => {
+            if (e.target === document.getElementById("link-menu")) closeLinkMenu();
+        });
+        document.getElementById("menu-notify").addEventListener("click", toggleMute);
+        document.getElementById("menu-block").addEventListener("click", toggleBlock);
+        // 実際の削除は行わず、お知らせを閉じるだけ
+        document.getElementById("menu-snackbar-btn").addEventListener("click", hideNotices);
+        document.getElementById("media-back").addEventListener("click", closeMedia);
+        document.querySelectorAll(".media-tab").forEach(btn => {
+            btn.addEventListener("click", () => showMediaTab(btn.dataset.tab));
+        });
+        document.getElementById("profile-close").addEventListener("click", closeProfile);
+        document.getElementById("profile-talk").addEventListener("click", closeProfile);
+        document.getElementById("profile-call").addEventListener("click", startCall);
+        document.getElementById("profile-screen").addEventListener("click", (e) => {
+            if (e.target === document.getElementById("profile-screen")) closeProfile();
+        });
+        document.getElementById("profile-avatar").addEventListener("click", (e) => {
+            e.stopPropagation();
+            openImageModal(document.getElementById("profile-avatar").src);
+        });
+        document.getElementById("image-modal-close").addEventListener("click", (e) => {
+            e.stopPropagation();
+            closeImageModal();
+        });
+        document.getElementById("image-modal").addEventListener("click", closeImageModal);
+
+        window.addEventListener("popstate", () => {
+            // 履歴の状態に合わせて、開いている画面を閉じる
+            const view = history.state?.view;
+            if (view !== "modal") {
+                document.getElementById("image-modal").classList.remove("open");
+                if (view !== "profile") {
+                    document.getElementById("profile-screen").classList.remove("open");
+                }
+                // メニュー → 写真・リンク一覧 → 「…」メニューの順に重なるため、戻った先より上を閉じる
+                const wasMenuOpen = document.getElementById("menu-screen").classList.contains("open");
+                const depth = ["menu", "media", "link-menu"].indexOf(view);
+                ["menu-screen", "media-screen", "link-menu"].forEach((id, i) => {
+                    if (i > depth) document.getElementById(id).classList.remove("open");
+                });
+                if (depth === -1 && wasMenuOpen) hideNotices();
+                if (view !== "call") endCall();
+                if (view !== "message-menu") hideMessageMenu();
+                if (view !== "announce-menu") hideAnnounceMenu();
+                if (view !== "delete-confirm") document.getElementById("delete-confirm").classList.remove("open");
+                if (view !== "select" && view !== "delete-confirm") hideSelectMode();
+            }
+        });
+
+        main().catch(err => {
+            alert(err.message);
+        });
+    </script>
+</body>
+</html>
