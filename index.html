@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-visual">
     <title>LIME</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-22 -67 618 618'%3E%3Crect x='-22' y='-67' width='618' height='618' rx='136' fill='%231abc04'/%3E%3Cpath fill='%23fff' d='M287 45C401 45 494 120 494 213C494 262 468 300 430 335C390 372 330 415 285 438C274 443 268 438 270 428L273 400C274 386 268 381 255 379C155 368 80 300 80 213C80 120 173 45 287 45z'/%3E%3Cpath transform='translate(151 173) scale(1.225)' fill='%231abc04' stroke='%231abc04' stroke-width='5' stroke-linejoin='round' d='M2.5 2.5H14.5V59.5H45.5V70.5H2.5zM61.5 2.5H73.5V70.5H61.5zM90.5 70.5V2.5H102L124 35.5 146 2.5H157.5V70.5H145.5V24.5L124 56.5 102.5 24.5V70.5zM174.5 2.5H219.5V13.5H186.5V31H216.5V42H186.5V59.5H219.5V70.5H174.5z'/%3E%3C/svg%3E">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <style>
         body {
@@ -1773,11 +1774,10 @@
             margin-bottom: 32px;
         }
         .pw-logo {
-            color: #06c755;
-            font-weight: 800;
-            font-size: 36px;
-            letter-spacing: 1px;
-            margin-bottom: 16px;
+            display: block;
+            height: 40px;
+            color: #07b53b;
+            margin-bottom: 20px;
         }
         .pw-title {
             font-size: 18px;
@@ -1815,7 +1815,7 @@
             color: #111111;
         }
         .pw-input:focus {
-            border-color: #06c755;
+            border-color: #07b53b;
         }
         .pw-toggle {
             position: absolute;
@@ -1845,14 +1845,14 @@
             font-size: 15px;
             font-weight: bold;
             color: #fff;
-            background: #06c755;
+            background: #07b53b;
             border: none;
             border-radius: 6px;
             cursor: pointer;
             font-family: inherit;
         }
         .pw-btn:hover:not(:disabled) {
-            background: #05ad4d;
+            background: #07a035;
         }
         .pw-btn:disabled {
             background: #a3e8c0;
@@ -1905,7 +1905,7 @@
     <div id="password-screen">
         <div class="pw-card">
             <div class="pw-header">
-                <div class="pw-logo">LIME</div>
+                <svg class="pw-logo" viewBox="0 0 222 73" role="img" aria-label="LIME"><path fill="currentColor" stroke="currentColor" stroke-width="5" stroke-linejoin="round" d="M2.5 2.5H14.5V59.5H45.5V70.5H2.5zM61.5 2.5H73.5V70.5H61.5zM90.5 70.5V2.5H102L124 35.5 146 2.5H157.5V70.5H145.5V24.5L124 56.5 102.5 24.5V70.5zM174.5 2.5H219.5V13.5H186.5V31H216.5V42H186.5V59.5H219.5V70.5H174.5z"/></svg>
                 <h1 class="pw-title">ログイン</h1>
                 <p class="pw-desc">パスワードを入力してください</p>
             </div>
